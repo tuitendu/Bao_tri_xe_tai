@@ -13,6 +13,7 @@ import numpy as np
 from openpyxl import load_workbook
 from sklearn.tree import DecisionTreeClassifier
 
+from src.config import VERIFICATION_DIR
 import src.metrics as m
 from verification.build_formula_check import (
     TOY_SPLIT_THETA,
@@ -24,7 +25,9 @@ TOL_4DP = 1e-4
 
 
 def _read_workbook():
-    wb_path = build_formula_workbook()
+    wb_path = VERIFICATION_DIR / "formula_check.xlsx"
+    if not wb_path.exists():
+        wb_path = build_formula_workbook(wb_path)
     return load_workbook(wb_path, data_only=False)
 
 
