@@ -1,0 +1,32 @@
+BAO CAO LAM SACH DU LIEU - APS FAILURE AT SCANIA TRUCKS
+Thoi gian chay: 2026-12-29T14:00:49
+========================================================================
+
+[TRAINING] aps_failure_training_set.csv -> aps_failure_training_set_clean.csv
+  - Bo dong ban quyen dau file: 20 dong (tieu de goc o dong 21)
+  - Khoang trang thua da cat: tieu de=0, gia tri=0
+  - Dong trung lap trong du lieu tho: 0
+  - Loi ky tu khong phai so (ngoai 'na'): 0
+  - Kich thuoc file sach: 60,000 dong x 171 cot (1 nhan + 170 dac trung)
+  - Kieu du lieu kiem chung (NumPy): class=int64, features=float64
+  - Phan bo nhan: 0 (neg) = 59,000 | 1 (pos) = 1,000
+  - Gia tri thieu (NaN / o trong): 850,015 / 10,200,000 (8.33%)
+  - Cot cd_000 (giu nguyen): gia tri khong thieu=[1209600.0], thieu o lop 0=633, thieu o lop 1=43
+  - File sach (aps_failure_training_set_clean.csv): size=60,962,905 bytes, sha256=2d175b73f827fa61...
+  - Backup goc (aps_failure_training_set.csv): NGUYEN VEN = True (size=44,669,194 bytes, mtime=2026-12-29T13:48:31, sha256=bb484302e3a3a1c8...)
+
+[TEST] aps_failure_test_set.csv -> aps_failure_test_set_clean.csv
+  - Bo dong ban quyen dau file: 20 dong (tieu de goc o dong 21)
+  - Khoang trang thua da cat: tieu de=0, gia tri=0
+  - Dong trung lap trong du lieu tho: 0
+  - Loi ky tu khong phai so (ngoai 'na'): 0
+  - Kich thuoc file sach: 16,000 dong x 171 cot (1 nhan + 170 dac trung)
+  - Kieu du lieu kiem chung (NumPy): class=int64, features=float64
+  - Phan bo nhan: 0 (neg) = 15,625 | 1 (pos) = 375
+  - Gia tri thieu (NaN / o trong): 228,680 / 2,720,000 (8.41%)
+  - Cot cd_000 (giu nguyen): gia tri khong thieu=[1209600.0], thieu o lop 0=173, thieu o lop 1=12
+  - File sach (aps_failure_test_set_clean.csv): size=16,279,273 bytes, sha256=023fa53c1d5d4eb0...
+  - Backup goc (aps_failure_test_set.csv): NGUYEN VEN = True (size=11,943,558 bytes, mtime=2026-12-29T13:48:31, sha256=2cdf6f7661c7b4c6...)
+
+========================================================================
+KET LUAN: Tat ca kiem tra khop tuyet doi yeu cau nghien cuu.

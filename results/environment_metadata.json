@@ -1,0 +1,20 @@
+{
+  "cpu_name": "AMD Ryzen 5 6600H with Radeon Graphics",
+  "physical_cores": 6,
+  "logical_processors": 12,
+  "ram_gb_installed": 16,
+  "ram_gb_usable": 15.31,
+  "os_caption": "Microsoft Windows 11 Home Single Language",
+  "os_version": "10.0.26300",
+  "os_arch": "64-bit",
+  "python_version": "3.11.9",
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "openpyxl": "3.1.5",
+    "psutil": "7.2.2",
+    "pytest": "9.2.0"
+  }
+}

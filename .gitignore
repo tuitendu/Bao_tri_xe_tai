@@ -1,0 +1,19 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+
+# Large CSV datasets (reproducible from UCI ID 421 + clean_data.py)
+aps_failure_training_set.csv
+aps_failure_test_set.csv
+aps_failure_training_set_clean.csv
+aps_failure_test_set_clean.csv
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
