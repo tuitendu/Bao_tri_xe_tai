@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import platform
 import subprocess
+import matplotlib
 import numpy as np
 import openpyxl
 import pandas as pd
@@ -20,6 +21,7 @@ TEST_RAW_PATH = ROOT_DIR / "aps_failure_test_set.csv"
 TRAIN_CLEAN_PATH = ROOT_DIR / "aps_failure_training_set_clean.csv"
 TEST_CLEAN_PATH = ROOT_DIR / "aps_failure_test_set_clean.csv"
 RESULTS_DIR = ROOT_DIR / "results"
+FIGURES_DIR = RESULTS_DIR / "figures"
 VERIFICATION_DIR = ROOT_DIR / "verification"
 
 # Cost matrix & threshold (Section 3.1 & 3.2)
@@ -100,6 +102,7 @@ def collect_environment_metadata() -> dict:
             "pandas": pd.__version__,
             "scipy": scipy.__version__,
             "scikit-learn": sklearn.__version__,
+            "matplotlib": matplotlib.__version__,
             "openpyxl": openpyxl.__version__,
             "psutil": psutil.__version__,
             "pytest": pytest.__version__,

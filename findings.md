@@ -25,6 +25,8 @@
   - Đã tạo bản sạch `aps_failure_training_set_clean.csv` (`60.000` dòng × `171` cột, `59.000` nhãn `0` / `1.000` nhãn `1`, `850.015` ô thiếu = `8,33%`) và `aps_failure_test_set_clean.csv` (`16.000` dòng × `171` cột, `15.625` nhãn `0` / `375` nhãn `1`, `228.680` ô thiếu = `8,41%`).
   - Không có dòng trùng lặp (`0`), không có cột trống 100%, không có giá trị âm hay ký tự lỗi ngoài `"na"`.
   - Cột `cd_000`: giá trị không thiếu duy nhất là `1209600.0`, nhưng tỷ lệ thiếu ở lớp `1` cao hơn rõ so với lớp `0` (Train: `43/1.000 = 4,30%` vs `633/59.000 = 1,07%`; Test: `12/375 = 3,20%` vs `173/15.625 = 1,11%`).
+  - Phân bố mức thiếu trên tập huấn luyện (`phase1_data_summary.json` & `fig1_2_train_missingness_eda.png`): trong `170` cột có `128` cột thiếu `<= 5%`, `34` cột thiếu `5%–50%`, và `8` cột thiếu `> 50%`; mỗi xe thiếu từ `0` đến `168` cột (trung vị `8`, trung bình `14,17`, phân vị 95% `48`).
+  - Kiểm tra rò rỉ Train–Test: `0` dòng trùng lặp nội bộ và `0` dòng trùng đặc trưng chéo giữa tập Train và tập Test.
 - Mốc đối sánh từ `aps_failure_description.txt` & tra cứu tài liệu `[1]`, `[2]` (đã khóa ở Task 1.4 trong `src/baselines.py`):
   - Costa & Nascimento `[1]` (hạng 1 IDA 2016 trên tập test `16.000` mẫu): `Total_cost = 9.920` (`FP = 542`, `FN = 9`, `TP = 375 - 9 = 366`, tương đương `(366+542)/16 = 56,75` xe kiểm tra/1.000).
   - Các đội top 3 chính thức khác trong IDA 2016 trên tập test `16.000` mẫu (theo `aps_failure_description.txt`): Gondek và cs. (`10.900`, `FP=490, FN=12`, `53,3125` xe/1.000), Garnaik và cs. (`11.480`, `FP=398, FN=15`, `47,375` xe/1.000).
@@ -33,7 +35,7 @@
   - CPU: `AMD Ryzen 5 6600H with Radeon Graphics` (`6` nhân / `12` luồng).
   - Bộ nhớ: `16 GB` RAM (`15,31 GB` khả dụng).
   - Hệ điều hành: `Microsoft Windows 11 Home Single Language` (`64-bit`, Build `10.0.26300`).
-  - Python & thư viện: `Python 3.11.9`, `numpy==2.4.6`, `pandas==3.1.2`, `scipy==1.17.1`, `scikit-learn==1.9.1`, `openpyxl==3.1.5`, `psutil==7.2.2`, `pytest==9.2.0`.
+  - Python & thư viện: `Python 3.11.9`, `numpy==2.4.6`, `pandas==3.1.2`, `scipy==1.17.1`, `scikit-learn==1.9.1`, `matplotlib==3.11.2`, `openpyxl==3.1.5`, `psutil==7.2.2`, `pytest==9.2.0`.
 
 ## Technical Decisions
 | Decision | Rationale |
@@ -56,6 +58,7 @@
 - Dữ liệu sạch: `aps_failure_training_set_clean.csv`, `aps_failure_test_set_clean.csv`
 - Dữ liệu thô backup: `aps_failure_training_set.csv`, `aps_failure_test_set.csv`
 - Script làm sạch & báo cáo: `clean_data.py`, `clean_report.txt`
+- Biểu đồ & tóm tắt Phase 1: `src/visualize_data.py`, `results/phase1_data_summary.json`, `results/figures/fig1_1_data_cleaning_verification.png`, `results/figures/fig1_2_train_missingness_eda.png`
 
 ## Visual/Browser Findings
 - Đã đọc toàn bộ 13 trang `main.pdf`: xác nhận cấu trúc 5 mục, Thuật toán 1, Mệnh đề 1–2, Bảng 1–3 đã có chữ, Bảng 4–13 đang để trống `....` cùng các chỗ trống tương ứng trong Tóm tắt và phần văn bản kết quả/kết luận.

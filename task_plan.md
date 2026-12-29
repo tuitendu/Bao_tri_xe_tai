@@ -47,10 +47,19 @@ Phase 2
   - **Files touched:** `src/baselines.py`, `tests/test_baselines.py`, `findings.md`
   - **Estimated scope:** XS (1-2 files)
 
+- [x] **Task 1.5: Cài `matplotlib` & vẽ biểu đồ kiểm chứng dữ liệu + khám phá tập Train**
+  - **Description:** Cài `matplotlib==3.11.2`, tạo script vẽ 2 biểu đồ Phase 1 không làm rò rỉ tập test: `fig1_1_data_cleaning_verification.png` (so sánh phân bố lớp & số ô thiếu Raw vs Clean) và `fig1_2_train_missingness_eda.png` (phân bố thiếu của 170 cột theo ngưỡng Bảng 3 `<=5%`, `5–50%`, `>50%` và histogram số cột thiếu trên từng xe tập Train).
+  - **Acceptance criteria:** Sinh đầy đủ 2 ảnh PNG rõ nét trong `results/figures/`, khớp số liệu thống kê trong `results/phase1_data_summary.json`, và pass unit test + integration test.
+  - **Verification:** `python -m src.visualize_data` và `python -m pytest -v` (`11 passed`, 0 cảnh báo).
+  - **Dependencies:** Task 1.1, Task 1.2
+  - **Files touched:** `requirements.txt`, `src/config.py`, `src/visualize_data.py`, `tests/test_visualize_data.py`, `results/phase1_data_summary.json`, `results/figures/fig1_1_data_cleaning_verification.png`, `results/figures/fig1_2_train_missingness_eda.png`
+  - **Estimated scope:** Small (3-4 files)
+
 ### Checkpoint: Phase 1 (Foundation)
-- [x] Thư viện Python cài đủ, ghi xong thông số máy cho Mục 4.1.3
+- [x] Thư viện Python cài đủ (gồm `matplotlib`), ghi xong thông số máy cho Mục 4.1.3
 - [x] Test đối chiếu công thức Python vs. Excel khớp 4 chữ số thập phân
 - [x] Đã khóa số liệu tham chiếu `[1]` và `[2]`
+- [x] Đã xuất & kiểm tra trực quan biểu đồ kiểm chứng dữ liệu Phase 1
 - **Status:** complete
 
 ---
@@ -75,9 +84,9 @@ Phase 2
 - [ ] **Task 2.3: Cài đặt 3 loại mô hình & Chọn mô hình trên tập Validation (Bảng 6)**
   - **Description:** Cài đặt Luật một cảm biến (chọn 1 thuộc tính + 1 ngưỡng giảm Gini nhiều nhất), Cây phân lớp (`max_depth` từ `3` đến `8`), và Hồi quy logistic (chọn `20` thuộc tính có chênh lệch trung bình chuẩn hóa giữa 2 lớp lớn nhất, xử lý an toàn cột `std == 0`). Chạy trên chia `75%` train / `25%` validation để điền Bảng 6 và chọn cặp tối ưu.
   - **Acceptance criteria:** Hoàn thành ma trận `4 cách xử lý × 3 loại mô hình` tại ngưỡng $\tau^* = 0{,}0196$ trên tập validation (`15.000` mẫu); chọn được cặp (cách xử lý thiếu, mô hình, độ sâu) có tổng chi phí thấp nhất.
-  - **Verification:** Xuất `table6_validation_costs.csv`; kiểm tra xác suất đầu ra `p_hat` nằm trong `[0, 1]` và tập test `16.000` mẫu chưa bị chạm tới.
+  - **Verification:** Xuất `table6_validation_costs.csv` và vẽ biểu đồ so sánh `fig2_1_missing_profile_top10.png` (Bảng 5), `fig2_2_validation_cost_heatmap.png` (Bảng 6); kiểm tra xác suất đầu ra `p_hat` nằm trong `[0, 1]` và tập test `16.000` mẫu chưa bị chạm tới.
   - **Dependencies:** Task 2.2
-  - **Files likely touched:** `src/models.py`, `src/select_model.py`, `results/table6_validation_costs.csv`
+  - **Files likely touched:** `src/models.py`, `src/select_model.py`, `results/table6_validation_costs.csv`, `results/figures/fig2_*.png`
   - **Estimated scope:** Medium (3 files)
 
 ### Checkpoint: Phase 2 (Core Pipeline)
@@ -102,7 +111,7 @@ Phase 2
   - **Acceptance criteria:** Xuất `table8_ablation.csv` với `FP`, `FN`, `Tổng chi phí`, và `% thay đổi` so với phương án tốt nhất; xếp hạng được quyết định ảnh hưởng nhiều nhất.
   - **Verification:** Dòng đầu của Bảng 8 khớp chính xác dòng phương án tốt nhất trong Bảng 4.
   - **Dependencies:** Task 3.1
-  - **Files likely touched:** `src/ablation.py`, `results/table8_ablation.csv`
+  - **Files likely touched:** `src/ablation.py`, `results/table8_ablation.csv`, `results/figures/fig3_1_test_cost_comparison.png`, `results/figures/fig3_2_ablation_impact.png`
   - **Estimated scope:** Small (2 files)
 
 ### Checkpoint: Phase 3 (Test & Ablation)
@@ -142,7 +151,7 @@ Phase 2
   - **Acceptance criteria:** Xuất `table12_compute_cost.csv` và `table13_case_studies.csv`.
   - **Verification:** Thời gian bước xóa thêm 15 lần chiếm tỷ trọng lớn nhất khớp phân tích độ phức tạp Mục 3.6.
   - **Dependencies:** Task 2.1, Task 3.1, Task 4.1
-  - **Files likely touched:** `src/benchmark_and_cases.py`, `results/table12_compute_cost.csv`, `results/table13_case_studies.csv`
+  - **Files likely touched:** `src/benchmark_and_cases.py`, `results/table12_compute_cost.csv`, `results/table13_case_studies.csv`, `results/figures/fig4_1_degradation_npv.png`, `results/figures/fig4_2_sensitivity_c2_tau.png`, `results/figures/fig4_3_ci95_splits.png`
   - **Estimated scope:** Small (2-3 files)
 
 ### Checkpoint: Phase 4 (Extended Experiments)
