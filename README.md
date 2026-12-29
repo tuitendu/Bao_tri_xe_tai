@@ -83,7 +83,7 @@ hetrogiupquyetdinh/
 ## 4. Hướng dẫn cài đặt & cấu hình môi trường
 
 ### 4.1. Yêu cầu hệ thống & Môi trường tham chiếu
-* **Python:** `3.11+` (môi trường thực nghiệm tham chiếu: `Python 3.11.9` trên `Windows 11 Home Single Language 64-bit`, CPU `AMD Ryzen 5 6600H` 6 nhân / 12 luồng, RAM `16 GB`).
+* **Python:** `3.11+` (môi trường thực nghiệm tham chiếu: `Python 3.11.9`).
 * **Thư viện chính (khóa trong `requirements.txt`):** `numpy==2.4.6`, `pandas==3.1.2`, `scipy==1.17.1`, `scikit-learn==1.9.1`, `openpyxl==3.1.5`, `psutil==7.2.2`, `pytest==9.2.0`.
 
 ### 4.2. Các bước cài đặt cho thành viên mới (`git clone`)
