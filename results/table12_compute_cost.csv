@@ -1,0 +1,6 @@
+step_key,step_label,time_sec,peak_memory_mb
+profiling,Lập hồ sơ chất lượng,0.15471620000016628,86.20576477050781
+imputation_one,"Xử lý thiếu, một cách",0.543382500000007,148.32013416290283
+train_tree,Huấn luyện cây phân lớp,6.933560999999827,148.3202486038208
+train_logistic,Huấn luyện hồi quy logistic,5.061108099999728,339.3656415939331
+degradation_15,"Thực nghiệm xóa thêm dữ liệu, 15 lần",92.89164260000007,273.9269275665283

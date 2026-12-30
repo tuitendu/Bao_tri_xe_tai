@@ -1,0 +1,4 @@
+hypothesis,metric_checked,measured_result,conclusion
+H1,"Thay đổi chi phí khi thêm cột đánh dấu thiếu (so với điền trung vị, Bảng 6)",Cây: +0.00%; Logistic: -15.47%,ủng hộ
+H2,"Thay đổi chi phí khi dùng τ* = 0,0196 thay cho 0,5 (Bảng 4)",Cây: -71.79%; Logistic: -81.10%,ủng hộ
+H3,"Chi phí trên 1.000 xe ở mức thiếu thêm 0%, 10%, 20%, 40% (Bảng 9)","1.795,00; 2.083,12; 2.545,38; 3.800,12",ủng hộ

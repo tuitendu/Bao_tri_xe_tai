@@ -4,7 +4,7 @@
 Xây dựng pipeline thực nghiệm Python (`scikit-learn`) có kiểm chứng đối chiếu Excel tới 4 chữ số thập phân để tạo toàn bộ số liệu cho Bảng 4–13, kiểm chứng giả thuyết H1–H3 và điền đầy đủ nội dung còn trống trong bản thảo bài báo `main.pdf`.
 
 ## Current Phase
-Phase 2
+Complete (All 5 Phases Done)
 
 ## Architecture Decisions
 - **Tách biệt dữ liệu sạch và tiền xử lý thực nghiệm:** Dùng `aps_failure_training_set_clean.csv` và `aps_failure_test_set_clean.csv` làm đầu vào cố định (giữ nguyên file thô gốc làm backup); mọi bước tính trung vị, lọc cột thiếu hay thêm cột đánh dấu thiếu chỉ chạy bên trong pipeline huấn luyện để tránh rò rỉ dữ liệu.
@@ -65,35 +65,35 @@ Phase 2
 ---
 
 ### Phase 2: Hồ sơ chất lượng, Xử lý thiếu & Chọn mô hình (Validation)
-- [ ] **Task 2.1: Lập hồ sơ chất lượng dữ liệu (Bảng 5)**
+- [x] **Task 2.1: Lập hồ sơ chất lượng dữ liệu (Bảng 5)**
   - **Description:** Tính tỷ lệ thiếu (%) của 170 thuộc tính trên tập huấn luyện `60.000` mẫu tách riêng nhóm hỏng APS (`class=1`) và nhóm khác (`class=0`), sắp xếp top 10 thuộc tính thiếu nhiều nhất và tính chênh lệch điểm phần trăm.
   - **Acceptance criteria:** Xuất `table5_missing_profile.csv` với 10 thuộc tính thiếu nhiều nhất, số lượng thuộc tính có tỷ lệ thiếu ở xe hỏng APS cao hơn xe khác, và chênh lệch lớn nhất.
   - **Verification:** Kiểm tra tổng số ô thiếu cộng gộp toàn bộ 170 cột đúng bằng `850.015`.
   - **Dependencies:** Task 1.1, Task 1.2
-  - **Files likely touched:** `src/profiling.py`, `results/table5_missing_profile.csv`
+  - **Files likely touched:** `src/phase2_validation.py`, `results/table5_missing_profile.csv`
   - **Estimated scope:** Small (2 files)
 
-- [ ] **Task 2.2: Cài đặt 4 phương án xử lý dữ liệu thiếu (Bảng 3)**
+- [x] **Task 2.2: Cài đặt 4 phương án xử lý dữ liệu thiếu (Bảng 3)**
   - **Description:** Cài đặt transformer tuân thủ `fit`/`transform` cho 4 phương án: (1) bỏ cột thiếu `> 50%`, điền trung vị phần còn lại; (2) điền trung vị mọi cột; (3) điền trung vị + thêm cột đánh dấu thiếu nhị phân; (4) chỉ giữ cột thiếu `<= 5%`.
   - **Acceptance criteria:** Không có `NaN` đầu ra ở cả 4 phương án; trung vị và danh sách cột bị loại chỉ học từ tập train đưa vào `fit()`.
   - **Verification:** Unit test kiểm tra zero-leakage (trung vị train khác tập test) và kích thước đầu ra đúng của cả 4 phương án.
   - **Dependencies:** Task 1.3
-  - **Files likely touched:** `src/imputation.py`, `tests/test_imputation.py`
+  - **Files likely touched:** `src/pipeline.py`, `tests/test_pipeline.py`
   - **Estimated scope:** Small (2 files)
 
-- [ ] **Task 2.3: Cài đặt 3 loại mô hình & Chọn mô hình trên tập Validation (Bảng 6)**
+- [x] **Task 2.3: Cài đặt 3 loại mô hình & Chọn mô hình trên tập Validation (Bảng 6)**
   - **Description:** Cài đặt Luật một cảm biến (chọn 1 thuộc tính + 1 ngưỡng giảm Gini nhiều nhất), Cây phân lớp (`max_depth` từ `3` đến `8`), và Hồi quy logistic (chọn `20` thuộc tính có chênh lệch trung bình chuẩn hóa giữa 2 lớp lớn nhất, xử lý an toàn cột `std == 0`). Chạy trên chia `75%` train / `25%` validation để điền Bảng 6 và chọn cặp tối ưu.
   - **Acceptance criteria:** Hoàn thành ma trận `4 cách xử lý × 3 loại mô hình` tại ngưỡng $\tau^* = 0{,}0196$ trên tập validation (`15.000` mẫu); chọn được cặp (cách xử lý thiếu, mô hình, độ sâu) có tổng chi phí thấp nhất.
   - **Verification:** Xuất `table6_validation_costs.csv` và vẽ biểu đồ so sánh `fig2_1_missing_profile_top10.png` (Bảng 5), `fig2_2_validation_cost_heatmap.png` (Bảng 6); kiểm tra xác suất đầu ra `p_hat` nằm trong `[0, 1]` và tập test `16.000` mẫu chưa bị chạm tới.
   - **Dependencies:** Task 2.2
-  - **Files likely touched:** `src/models.py`, `src/select_model.py`, `results/table6_validation_costs.csv`, `results/figures/fig2_*.png`
+  - **Files likely touched:** `src/pipeline.py`, `src/phase2_validation.py`, `results/table6_validation_costs.csv`, `results/phase2_best_config.json`, `results/figures/fig2_*.png`
   - **Estimated scope:** Medium (3 files)
 
 ### Checkpoint: Phase 2 (Core Pipeline)
-- [ ] Xuất xong Bảng 5 (Hồ sơ chất lượng) và Bảng 6 (Validation)
-- [ ] Toàn bộ test chống rò rỉ dữ liệu pass
-- [ ] Đã chốt cấu hình tối ưu trước khi mở tập kiểm tra
-- **Status:** in_progress
+- [x] Xuất xong Bảng 5 (Hồ sơ chất lượng) và Bảng 6 (Validation)
+- [x] Toàn bộ test chống rò rỉ dữ liệu pass (`18 passed`)
+- [x] Đã chốt cấu hình tối ưu trước khi mở tập kiểm tra (`Cây phân lớp max_depth=3`, `TC_val=14.980`)
+- **Status:** complete
 
 ---
 
@@ -115,9 +115,9 @@ Phase 2
   - **Estimated scope:** Small (2 files)
 
 ### Checkpoint: Phase 3 (Test & Ablation)
-- [ ] Bảng 4 và Bảng 8 khớp nhau hoàn toàn ở mọi số liệu giao nhau
-- [ ] Đã kiểm chứng các mốc baseline lý thuyết (`187.500` và `156.250`)
-- **Status:** pending
+- [x] Bảng 4 và Bảng 8 khớp nhau hoàn toàn ở mọi số liệu giao nhau
+- [x] Đã kiểm chứng các mốc baseline lý thuyết (`187.500` và `156.250`)
+- **Status:** complete
 
 ---
 
@@ -155,9 +155,9 @@ Phase 2
   - **Estimated scope:** Small (2-3 files)
 
 ### Checkpoint: Phase 4 (Extended Experiments)
-- [ ] Toàn bộ 10 bảng kết quả (`Bảng 4`–`Bảng 13`) xuất đầy đủ trong `results/`
-- [ ] Mọi chỉ số xuyên suốt các bảng nhất quán 100%
-- **Status:** pending
+- [x] Toàn bộ 10 bảng kết quả (`Bảng 4`–`Bảng 13`) xuất đầy đủ trong `results/`
+- [x] Mọi chỉ số xuyên suốt các bảng nhất quán 100%
+- **Status:** complete
 
 ---
 
@@ -187,10 +187,10 @@ Phase 2
   - **Estimated scope:** Small (2 files)
 
 ### Checkpoint: Phase 5 (Complete)
-- [ ] Tất cả Bảng 4–13 đã có số liệu kiểm chứng
-- [ ] Bản tổng hợp điền bài báo hoàn chỉnh và khớp 100% số liệu
-- [ ] Sẵn sàng để nhóm tác giả cập nhật vào file LaTeX/Word gốc và điền CRediT/URL repo
-- **Status:** pending
+- [x] Tất cả Bảng 4–13 đã có số liệu kiểm chứng
+- [x] Bản tổng hợp điền bài báo hoàn chỉnh và khớp 100% số liệu (`results/paper_filled_draft.md`)
+- [x] Sẵn sàng để nhóm tác giả cập nhật vào file LaTeX/Word gốc và điền CRediT/URL repo
+- **Status:** complete
 
 ---
 

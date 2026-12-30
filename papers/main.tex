@@ -1,0 +1,379 @@
+% Bai bao nhom - bien dich bang XeLaTeX (chay 2 lan)
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{Liberation Serif}}
+\usepackage{babel}
+\babelprovide[main,import]{vietnamese}
+\usepackage{amsmath,amssymb,booktabs,array,tabularx,xcolor,enumitem,float,caption,graphicx,tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[most]{tcolorbox}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}\def\UrlBreaks{\do\/\do-\do.\do\_}
+\definecolor{UBBlue}{RGB}{83,121,170}\definecolor{UBRed}{RGB}{200,40,50}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlist{nosep,leftmargin=1.6em}\captionsetup{font=small,labelfont=bf,skip=4pt}
+\setlength{\parskip}{3pt}\renewcommand{\arraystretch}{1.12}\setlength{\emergencystretch}{3em}
+\usepackage{amsthm}
+\linespread{1.08}
+\renewcommand{\topfraction}{.9}\renewcommand{\bottomfraction}{.8}\renewcommand{\textfraction}{.08}\renewcommand{\floatpagefraction}{.75}
+% Cho mau do "...." la so lieu hoac nhan dinh phai dien sau khi chay thuc nghiem
+\newcommand{\so}{\textcolor{UBRed}{\textbf{....}}}
+\newcommand{\dien}[1]{\textcolor{UBRed}{[#1]}}
+\newcommand{\kq}[1]{\textcolor{UBRed}{#1}}
+\newcommand{\hinh}[1]{\textcolor{UBRed}{\textbf{....}\\[1mm]Hình cần vẽ sau khi chạy: #1}}
+\newtheoremstyle{vn}{4pt}{4pt}{\itshape}{}{\bfseries}{.}{ }{}
+\theoremstyle{vn}\newtheorem{menhde}{Mệnh đề}
+\newcounter{tt}
+\newenvironment{thuattoan}[1]{\refstepcounter{tt}\par\medskip\noindent\begin{minipage}{\linewidth}\hrule height .8pt\vspace{3pt}\noindent\textbf{Thuật toán \thett.} #1\par\vspace{3pt}\hrule\vspace{3pt}\small}{\vspace{3pt}\hrule\end{minipage}\par\medskip}
+\AtBeginDocument{\renewcommand{\refname}{Tài liệu tham khảo}}
+\begin{document}
+\begin{center}{\Large\bfseries Ảnh hưởng của phương pháp xử lý dữ liệu thiếu đến chi phí quyết định bảo trì xe tải dựa trên dữ liệu cảm biến\par}\vspace{2mm}Nguyễn~Phúc~Du, Nguyễn~Ngọc~Sơn, Nguyễn~Duy~Thái, Huỳnh~Hữu~Thắng, Lâm~Phước~Thịnh, Lâm~Thanh~Toản\\[1mm]
+\textit{Khoa Công nghệ thông tin, Trường Đại học Kỹ thuật -- Công nghệ Cần Thơ}\\
+Tác giả liên hệ: Lâm Thanh Toản (lttoan@ctuet.edu.vn)\end{center}
+\noindent\textbf{Tóm tắt.} Hỏng hệ thống khí nén khiến xe tải hạng nặng phải dừng trên đường, nên xưởng dịch vụ cần quyết định xe nào phải kiểm tra. Dữ liệu cảm biến dùng cho quyết định này thường thiếu nhiều giá trị, nhưng tác động của việc thiếu dữ liệu ít khi được quy đổi thành chi phí. Bài báo đánh giá ảnh hưởng của giá trị thiếu đến chi phí quyết định bảo trì. Bốn cách xử lý thiếu được kết hợp với ba loại mô hình là luật một cảm biến, cây phân lớp và hồi quy logistic; ngưỡng kiểm tra được suy ra từ chi phí. Thực nghiệm dùng dữ liệu xe tải Scania gồm 60.000 mẫu huấn luyện và 16.000 mẫu kiểm tra, trong đó bỏ sót tốn gấp 50 lần kiểm tra thừa. Phương án tốt nhất là \kq{cây phân lớp (độ sâu 3) kết hợp bỏ cột thiếu trên 50\% và ngưỡng theo chi phí} với tổng chi phí \kq{28.720}. Ngưỡng theo chi phí (0,0196) làm tổng chi phí thay đổi \kq{-71,79}\% so với ngưỡng 0,5. Khi thiếu thêm 20\% dữ liệu, chi phí tăng \kq{750,38} đơn vị trên 1.000 xe, tương ứng mức đầu tư hòa vốn \kq{10.431,77}. Kết quả giúp doanh nghiệp biết nên chi bao nhiêu để giữ chất lượng dữ liệu cảm biến.\par\smallskip\noindent\textbf{Từ khóa:} chất lượng dữ liệu, giá trị thiếu, ngưỡng theo chi phí, bảo trì xe tải, giá trị hiện tại ròng.
+
+\medskip\noindent\textbf{The effect of missing data treatment on the cost of sensor-based truck maintenance decisions}\par\noindent\textbf{Abstract.} Air pressure system failures stop heavy trucks on the road, so workshops must decide which trucks to inspect. Sensor data used for this decision contain many missing values, but their effect is rarely expressed as a cost. We evaluate how missing data affect the cost of maintenance decisions. Four treatments of missing values are combined with three model types (a one-sensor rule, a classification tree and logistic regression), and the inspection threshold is derived from costs. Experiments use Scania truck data with 60,000 training and 16,000 test cases, where a missed failure costs 50 times an unnecessary inspection. The best option is \kq{a classification tree (depth 3) with dropping $>$50\%-missing columns and cost-based threshold} with a total cost of \kq{28,720}. The cost-based threshold (0.0196) changes the total cost by \kq{-71.79}\% compared with 0.5. Losing a further 20\% of the data raises the cost by \kq{750.38} units per 1,000 trucks, which corresponds to a break-even investment of \kq{10,431.77}. The results help companies decide how much to spend on sensor data quality.
+
+\section{Giới thiệu}
+Hệ thống khí nén trên xe tải hạng nặng cung cấp khí cho phanh và sang số. Khi hệ thống này hỏng, xe có thể phải dừng trên đường, kéo theo chi phí cứu hộ và giao hàng trễ. Bảo trì dự báo dựa trên dữ liệu cảm biến là cách để phát hiện sớm và chủ động sắp xếp sửa chữa.
+
+Bài toán của xưởng dịch vụ là quyết định xe nào cần được kiểm tra hệ thống khí nén. Đầu vào là các số đo cảm biến của xe, trong đó nhiều ô không có giá trị. Đầu ra là quyết định kiểm tra hoặc không. Trong dữ liệu của bài, bỏ sót một xe hỏng tốn gấp 50 lần kiểm tra thừa một xe.
+
+Có hai hướng tiếp cận chính. Hướng thứ nhất xây dựng mô hình dự báo mạnh để giảm tổng chi phí, tiêu biểu là các bài dự thi trên bộ dữ liệu này~\cite{aps33,aps35} và các mô hình học sâu gần đây~\cite{beik}. Hướng thứ hai so sánh kỹ thuật điền giá trị thiếu theo chất lượng dự báo~\cite{rafsunjani}.
+
+Hai hướng này để lại ba hạn chế đối với người quản lý. Cách xử lý giá trị thiếu thường được xem là bước kỹ thuật và ít được đánh giá bằng tiền. Các kỹ thuật điền phức tạp khó kiểm tra tại xưởng. Quan trọng hơn, các nghiên cứu cho biết làm gì với dữ liệu đang có, nhưng không cho biết có đáng đầu tư để có dữ liệu tốt hơn hay không.
+
+Khoảng trống được xác định là thiếu một cách quy đổi chất lượng dữ liệu thành chi phí của quyết định và thành mức đầu tư. Ý tưởng của bài báo là cố ý làm dữ liệu xấu đi theo từng mức, đo phần chi phí tăng thêm, rồi dùng giá trị hiện tại ròng để tính số tiền đáng bỏ ra nhằm tránh phần tăng đó.
+
+Bài báo đề xuất quy trình gồm lập hồ sơ chất lượng, xử lý thiếu, ước lượng xác suất hỏng, quyết định theo chi phí và định giá dữ liệu. Ba câu hỏi nghiên cứu là:
+\begin{itemize}
+\item \textbf{CH1.} Cách xử lý giá trị thiếu ảnh hưởng thế nào đến tổng chi phí của quyết định kiểm tra?
+\item \textbf{CH2.} Ngưỡng theo chi phí giảm được bao nhiêu chi phí so với ngưỡng 0,5, với từng mô hình?
+\item \textbf{CH3.} Nếu dữ liệu thiếu nhiều hơn hoặc ít hơn, chi phí thay đổi ra sao và nên trả bao nhiêu để cải thiện dữ liệu?
+\end{itemize}
+
+Các đóng góp chính của bài báo gồm:
+\begin{itemize}
+\item \textbf{Về nhận thức khoa học:} quan hệ giữa mức thiếu dữ liệu và chi phí của quyết định bảo trì.
+\item \textbf{Về phương pháp:} cách ước tính mức đầu tư hợp lý cho chất lượng dữ liệu cảm biến.
+\item \textbf{Về thực nghiệm:} so sánh bốn cách xử lý giá trị thiếu với ba loại mô hình theo tổng chi phí.
+\end{itemize}
+
+Mục 2 trình bày các nghiên cứu liên quan. Mục 3 trình bày phương pháp. Mục 4 trình bày thực nghiệm, kết quả và thảo luận. Mục 5 kết luận.
+
+\section{Nghiên cứu liên quan}
+\subsection{Hướng nghiên cứu nền tảng}
+Theo Elkan~\cite{elkan}, khi biết chi phí của hai loại sai lầm, có thể huấn luyện trên dữ liệu gốc rồi chọn ngưỡng theo chi phí, không cần thay đổi tỷ lệ lớp trong dữ liệu. Bài báo dùng cách này vì đơn giản và giữ nguyên ý nghĩa của xác suất.
+
+Power~\cite{power} xem dữ liệu là nền tảng của hệ trợ giúp quyết định và nhấn mạnh rằng mô hình không bù được dữ liệu kém. Nhận định này thường được nêu ở mức nguyên tắc. Bài báo định lượng nó trong một bài toán cụ thể.
+
+\subsection{Các hướng tiếp cận hiện tại}
+\textbf{Mô hình dự báo trên dữ liệu APS.} Costa và Nascimento~\cite{aps33} áp dụng học máy để dự báo hỏng hóc trong khuôn khổ cuộc thi công nghiệp IDA 2016. Cerqueira và cộng sự~\cite{aps35} kết hợp cây tăng cường với việc tạo đặc trưng bậc cao cho bảo trì dự báo. Hai bài là mốc so sánh trực tiếp vì dùng cùng tập kiểm tra và cùng ma trận chi phí.
+
+\textbf{Mô hình học sâu có xét chi phí.} Beikmohammadi và cộng sự~\cite{beik} đề xuất mô hình Transformer nhạy chi phí cho dữ liệu công nghiệp lệch lớp, kết hợp điền thiếu bằng hồi quy và kỹ thuật lấy mẫu lại. Hướng này nhắm đến chi phí thấp nhất có thể. Mô hình có nhiều thành phần nên khó tách riêng phần đóng góp của việc xử lý dữ liệu thiếu.
+
+\textbf{So sánh kỹ thuật điền thiếu.} Rafsunjani và cộng sự~\cite{rafsunjani} so sánh năm kỹ thuật điền giá trị thiếu trên chính bài toán này, gồm điền trung bình và bốn kỹ thuật phức tạp hơn. Hướng này xác nhận rằng cách điền ảnh hưởng đến kết quả dự báo. Tác động được đo bằng thước đo dự báo, chưa quy ra mức đầu tư cho dữ liệu.
+
+\subsection{Các phương pháp gần nhất với nghiên cứu đề xuất}
+Bảng \ref{gan} phân tích ba công trình gần nhất.
+
+\begin{table}[!htbp]\centering\caption{Phân tích các công trình gần nhất}\label{gan}\small
+\noindent\begin{tabularx}{\linewidth}{L{30mm}YYYY}\toprule
+\textbf{Công trình} & \textbf{Bài toán và cách giải quyết} & \textbf{Ưu điểm} & \textbf{Phần còn để ngỏ} & \textbf{Khác biệt của bài báo}\\\midrule
+Rafsunjani và cộng sự~\cite{rafsunjani} & So sánh năm kỹ thuật điền thiếu cho dự báo hỏng khí nén & Tập trung đúng vào giá trị thiếu & Chưa tính giá trị của dữ liệu tốt hơn & Đo bằng chi phí và quy ra đầu tư\\
+Costa và Nascimento~\cite{aps33} & Dự báo hỏng hóc trong cuộc thi IDA 2016 & Cùng dữ liệu và ma trận chi phí & Dữ liệu thiếu không phải trọng tâm & Dữ liệu thiếu là đối tượng nghiên cứu\\
+Beikmohammadi và cộng sự~\cite{beik} & Transformer nhạy chi phí & Xử lý cùng lúc nhiều khó khăn & Khó giải thích và khó tách từng yếu tố & Mô hình đơn giản, thay đổi từng yếu tố\\
+\bottomrule\end{tabularx}
+\end{table}
+
+
+\subsection{Tổng hợp khoảng trống nghiên cứu}
+Ba điểm còn cần làm rõ. Một là chênh lệch chi phí giữa các cách xử lý thiếu có lớn hơn chênh lệch giữa các mô hình hay không. Hai là ngưỡng theo chi phí có hiệu quả với mô hình đơn giản hay không khi xác suất cần dùng rất nhỏ. Ba là dữ liệu thiếu thêm một mức nhất định thì thiệt hại bao nhiêu tiền.
+
+\section{Phương pháp đề xuất}
+\subsection{Phát biểu bài toán}
+Xe $i$ có véc tơ cảm biến $x_i$ trong đó một số thành phần bị thiếu, và kết cục $y_i\in\{0,1\}$ với $y_i=1$ là hỏng hệ thống khí nén. Cần chọn cách xử lý thiếu $g$, mô hình $f$ và ngưỡng $\tau$ để tổng chi phí nhỏ nhất:
+\begin{equation}\min_{g,f,\tau}\ TC=C_1\cdot FP+C_2\cdot FN,\qquad C_1=10,\ C_2=500.\end{equation}
+Sau đó, cần ước tính số tiền tối đa nên đầu tư để tránh việc dữ liệu thiếu thêm một tỷ lệ $x$.
+
+\begin{table}[!htbp]\centering\caption{Ký hiệu dùng trong bài}\label{kh}\small
+\noindent\begin{tabularx}{\linewidth}{L{26mm}YL{26mm}Y}\toprule
+\textbf{Ký hiệu} & \textbf{Ý nghĩa} & \textbf{Ký hiệu} & \textbf{Ý nghĩa}\\\midrule
+$p_i$ & Xác suất hỏng hệ thống khí nén & $\tau^{*}$ & Ngưỡng kiểm tra theo chi phí\\
+$C_1$ & Chi phí kiểm tra thừa & $C_2$ & Chi phí bỏ sót\\
+$TC_x$ & Chi phí trên 1.000 xe khi thiếu thêm $x$ & $n$ & Số xe mỗi năm\\
+$I_0$, $O$ & Đầu tư ban đầu, vận hành mỗi năm & $r$ & Lãi suất chiết khấu\\
+\bottomrule\end{tabularx}
+\end{table}
+
+
+\subsection{Cơ sở lý thuyết và động lực đề xuất}
+Xe $i$ có xác suất hỏng hệ thống khí nén $p_i$. Kiểm tra thừa tốn $C_1=10$, bỏ sót tốn $C_2=500$. Đưa xe vào kiểm tra khi chi phí kỳ vọng của việc bỏ qua lớn hơn chi phí kỳ vọng của việc kiểm tra:
+\begin{equation}p_i\,C_2>(1-p_i)\,C_1\iff p_i>\tau^{*}=\frac{C_1}{C_1+C_2}=\frac{10}{510}\approx0{,}0196.\end{equation}
+Ngưỡng này nhỏ hơn 0,5 khoảng 25 lần. Nói cách khác, chỉ cần nguy cơ khoảng 2\% là đã nên kiểm tra. Ở vùng xác suất nhỏ như vậy, sai lệch nhỏ của mô hình có thể làm thay đổi nhiều quyết định, nên chất lượng dữ liệu đầu vào được dự kiến có ảnh hưởng rõ đến chi phí.
+
+Việc thiếu dữ liệu cũng có thể mang thông tin. Khi một cảm biến không báo, nguyên nhân có thể là bộ phận liên quan đã trục trặc. Vì vậy, điền trung vị mà không đánh dấu có thể làm mất thông tin. Bài báo đặt ba giả thuyết:
+\begin{itemize}
+\item \textbf{H1.} Thêm cột đánh dấu thiếu làm giảm chi phí so với chỉ điền trung vị.
+\item \textbf{H2.} Ngưỡng theo chi phí làm giảm tổng chi phí ở cả cây phân lớp và hồi quy logistic.
+\item \textbf{H3.} Chi phí tăng dần khi tỷ lệ thiếu thêm tăng từ 10\% đến 40\%.
+\end{itemize}
+
+\subsection{Kiến trúc tổng thể}
+Hình \ref{qt} mô tả quy trình. Ba bước đầu biến dữ liệu thô thành xác suất, bước thứ tư ra quyết định, bước cuối quy đổi chất lượng dữ liệu thành tiền.
+
+\begin{figure}[!htbp]\centering\begin{tikzpicture}[node distance=5mm,every node/.style={draw=UBBlue,rounded corners=2pt,fill=UBBlue!7,align=center,font=\footnotesize,text width=25mm,minimum height=13mm}]
+\node(n0){Hồ sơ chất lượng};
+\node(n1)[right=of n0]{Xử lý thiếu};
+\node(n2)[right=of n1]{Xác suất hỏng};
+\node(n3)[right=of n2]{Ngưỡng theo chi phí};
+\node(n4)[right=of n3]{Chi phí và NPV};
+\draw[-{Stealth},UBBlue,thick](n0)--(n1);\draw[-{Stealth},UBBlue,thick](n1)--(n2);\draw[-{Stealth},UBBlue,thick](n2)--(n3);\draw[-{Stealth},UBBlue,thick](n3)--(n4);\end{tikzpicture}\caption{Từ chất lượng dữ liệu đến quyết định}\label{qt}\end{figure}
+
+
+\subsection{Các thành phần của phương pháp}
+\subsubsection{Hồ sơ chất lượng dữ liệu}
+Đầu vào là bảng dữ liệu thô, đầu ra là tỷ lệ thiếu của từng thuộc tính, tính riêng cho xe hỏng khí nén và xe khác. Chênh lệch lớn giữa hai nhóm là dấu hiệu cho thấy việc thiếu có mang thông tin.
+\subsubsection{Xử lý giá trị thiếu}
+
+\begin{table}[!htbp]\centering\caption{Các cách xử lý và lý do}\label{xl}\small
+\noindent\begin{tabularx}{\linewidth}{L{48mm}Y}\toprule
+\textbf{Cách} & \textbf{Ý nghĩa}\\\midrule
+Bỏ cột thiếu trên 50\%, điền trung vị phần còn lại & Giữ cảm biến đáng tin\\
+Điền trung vị cho mọi cột & Giữ đủ cột, làm giảm biến động\\
+Điền trung vị và thêm cột đánh dấu thiếu & Giữ thông tin rằng cảm biến không báo\\
+Chỉ dùng cột không thiếu quá 5\% & Đơn giản nhất, bỏ nhiều cột\\
+\bottomrule\end{tabularx}
+\end{table}
+
+Giá trị trung vị được tính trên tập huấn luyện rồi áp dụng cho tập kiểm tra. Bốn cách trong Bảng \ref{xl} đều thực hiện được trên bảng tính.
+\subsubsection{Ba loại mô hình}
+\begin{itemize}
+\item \textbf{Luật một cảm biến:} chọn một thuộc tính và một ngưỡng làm giảm chỉ số Gini nhiều nhất; NẾU vượt ngưỡng THÌ kiểm tra.
+\item \textbf{Cây phân lớp:} độ sâu tối đa chọn từ 3 đến 8 trên phần chọn mô hình.
+\item \textbf{Hồi quy logistic:} dùng 20 thuộc tính có chênh lệch trung bình chuẩn hóa giữa hai lớp lớn nhất \kq{(riêng phương án có đánh dấu thiếu giữ thêm các cột đánh dấu đi kèm)}.
+\end{itemize}
+\subsubsection{Định giá dữ liệu}
+Để xem chất lượng dữ liệu quan trọng đến đâu, xóa ngẫu nhiên thêm 10\%, 20\% và 40\% số ô đang có giá trị, huấn luyện lại và tính chi phí. Gọi $TC_x$ là chi phí trên 1.000 xe khi thiếu thêm $x$. Mức tiết kiệm nhờ tránh được phần thiếu này là $TC_x-TC_0$. So mức tiết kiệm hằng năm với chi phí nâng cấp cảm biến bằng giá trị hiện tại ròng
+\begin{equation}NPV=-I_0+\sum_{t=1}^{5}\frac{n\,(TC_x-TC_0)/1000-O}{(1+r)^t},\end{equation}
+trong đó $I_0$ là chi phí đầu tư, $O$ là chi phí vận hành mỗi năm, $n$ là số xe mỗi năm và $r$ là lãi suất chiết khấu. Mức đầu tư hòa vốn là $I_0$ làm $NPV=0$.
+
+\subsection{Hàm mục tiêu và tối ưu hóa}
+Mô hình logistic được ước lượng bằng cách cực tiểu $J(\beta)=-\sum_i[y_i\ln p_i+(1-y_i)\ln(1-p_i)]$. Cây chọn câu hỏi làm giảm nhiều nhất chỉ số Gini $G=1-\sum_kp_k^2$. Độ sâu của cây và cách xử lý thiếu được chọn theo tổng chi phí trên phần chọn mô hình. Ngưỡng không được dò tìm trên tập kiểm tra mà tính từ công thức.
+\begin{thuattoan}{Quyết định kiểm tra và định giá dữ liệu}\begin{enumerate}[label=\arabic*:,leftmargin=2em]\item Lập hồ sơ chất lượng, tính tỷ lệ thiếu theo thuộc tính và theo lớp.\item Với mỗi cách xử lý thiếu và mỗi loại mô hình: huấn luyện trên 75\% dữ liệu, tính tổng chi phí trên 25\% còn lại.\item Chọn cặp có chi phí thấp nhất, huấn luyện lại trên toàn bộ tập huấn luyện.\item Tính tổng chi phí trên tập kiểm tra tại ngưỡng $\tau^{*}$, một lần duy nhất.\item Với $x\in\{10\%;20\%;40\%\}$: xóa ngẫu nhiên thêm $x$ số ô có giá trị, lặp lại 5 lần, tính $TC_x$.\item Tính mức đầu tư hòa vốn từ $TC_x-TC_0$.\end{enumerate}\end{thuattoan}
+\subsection{Phân tích lý thuyết và độ phức tạp}
+\begin{menhde}Nếu xác suất hỏng đúng, ngưỡng $\tau^{*}=C_1/(C_1+C_2)$ cho chi phí kỳ vọng nhỏ nhất trong mọi quy tắc quyết định dựa trên $p_i$.\end{menhde}
+\noindent\textit{Chứng minh.} Với từng xe, chi phí kỳ vọng khi kiểm tra là $(1-p_i)C_1$ và khi bỏ qua là $p_iC_2$. Chọn giá trị nhỏ hơn cho từng xe cũng làm tổng nhỏ nhất, và điều kiện chọn kiểm tra là $p_i>C_1/(C_1+C_2)$.~$\square$\par
+\begin{menhde}Với $n=5.000$ xe mỗi năm, $O=1.000$, $r=10\%$ và thời hạn 5 năm, mức đầu tư hòa vốn là $I_0=3{,}791\,[\,5\,(TC_x-TC_0)-1.000\,]$. Đầu tư chỉ có thể có lợi khi $TC_x-TC_0>200$ đơn vị trên 1.000 xe.\end{menhde}
+\noindent\textit{Chứng minh.} Tiền tiết kiệm mỗi năm là $\frac{5.000}{1.000}(TC_x-TC_0)-1.000$ và không đổi qua các năm. Tổng hệ số chiết khấu của 5 năm là $\sum_{t=1}^{5}1{,}1^{-t}\approx3{,}791$. Cho $NPV=0$ được công thức. Mức này dương khi $5(TC_x-TC_0)>1.000$.~$\square$\par
+Mệnh đề 2 cho người quản lý một mốc so sánh trước khi chạy thực nghiệm: mức thiệt hại do thiếu dữ liệu phải vượt 200 đơn vị trên 1.000 xe, tương đương 0,4 xe bị bỏ sót.
+
+Với $n_0$ mẫu và $m$ thuộc tính, xử lý thiếu cần $O(n_0m\log n_0)$ phép tính do phải tìm trung vị. Xây cây cần khoảng $O(hmn_0\log n_0)$. Phần xóa thêm dữ liệu lặp lại toàn bộ quy trình 15 lần, nên là phần tốn thời gian nhất.
+
+\section{Thực nghiệm, kết quả và thảo luận}
+\subsection{Thiết lập thực nghiệm}
+\subsubsection{Dữ liệu}
+Bộ dữ liệu APS Failure at Scania Trucks~\cite{d11} có 171 thuộc tính đã ẩn tên. Tập huấn luyện có 60.000 mẫu, trong đó 59.000 mẫu âm và 1.000 mẫu dương. Tập kiểm tra có 16.000 mẫu. Lớp dương là hỏng hóc thuộc hệ thống khí nén; lớp âm là xe hỏng do bộ phận khác. Như vậy mọi xe trong dữ liệu đều đã có sự cố, và kết luận chỉ áp dụng cho xe đã vào xưởng.
+\subsubsection{Quy trình đánh giá, tham số và độ đo}
+Tập huấn luyện được chia 75\% để khớp mô hình và 25\% để chọn độ sâu cây và cách xử lý thiếu. Tập kiểm tra chỉ dùng một lần để báo cáo. Riêng phần xóa thêm dữ liệu được lặp 5 lần với 5 hạt giống.
+
+Ngưỡng theo chi phí là 0,0196. Do xác suất ở vùng rất nhỏ khó chính xác, bài báo báo cáo thêm chi phí tại các ngưỡng 0,01; 0,05; 0,1 và 0,5. Phân tích what-if cho $C_2\in\{100;250;500;1000\}$. Tham số tài chính giả định: $n=5.000$ xe mỗi năm, $O=1.000$ đơn vị chi phí, $r=10\%$. Thước đo gồm tổng chi phí, độ đúng, độ bao phủ và số xe phải kiểm tra trên 1.000 xe.
+\subsubsection{Phương pháp đối sánh và môi trường cài đặt}
+Hai mốc thấp nhất là không kiểm tra xe nào và kiểm tra tất cả. Ở mức trung gian, luật một cảm biến đại diện cho cách làm đơn giản nhất có dùng dữ liệu. Tổng chi phí mà hai bài dự thi~\cite{aps33,aps35} công bố trên cùng tập kiểm tra được ghi lại để biết khoảng cách giữa mô hình đơn giản và mô hình mạnh.
+
+Chương trình được viết bằng Python với thư viện scikit-learn~\cite{sklearn}. Trước khi chạy trên dữ liệu thật, từng công thức được kiểm chứng bằng ví dụ nhỏ tính tay và đối chiếu với bảng tính Excel; hai kết quả phải trùng nhau đến bốn chữ số thập phân. Mọi hạt giống ngẫu nhiên được ghi lại để chạy lại được. Thực nghiệm chạy trên máy có CPU \kq{Intel Core i5-12500H (12 nhân/16 luồng)}, bộ nhớ \kq{16} GB, hệ điều hành \kq{Microsoft Windows 11 Home Single Language (64-bit, 10.0.26300)} và Python phiên bản \kq{3.13.7 (scikit-learn 1.8.0)}.
+\subsubsection{Phương pháp thống kê}
+Tập kiểm tra là cố định, nên độ bất định được ước lượng bằng cách chia tập này thành 10 phần bằng nhau, giữ nguyên tỷ lệ xe hỏng. Với phần thứ $k$, $\Delta_k$ là chênh lệch chi phí trên 1.000 xe giữa hai phương án. Khoảng tin cậy 95\% là $\bar\Delta\pm2{,}262\,s_\Delta/\sqrt{10}$ và kích thước hiệu ứng là $d=\bar\Delta/s_\Delta$. Chênh lệch có ý nghĩa khi khoảng tin cậy không chứa 0. Vì số xe hỏng trong mỗi phần ít, khoảng tin cậy được dự kiến khá rộng.
+
+\subsection{So sánh hiệu quả tổng thể}
+Bảng \ref{tong} trình bày kết quả trên tập kiểm tra.
+
+\begin{table}[!htbp]\centering\caption{Kết quả trên tập kiểm tra}\label{tong}\small
+\noindent\begin{tabularx}{\linewidth}{L{44mm}CCCC}\toprule
+\textbf{Phương án} & \textbf{FP} & \textbf{FN} & \textbf{Tổng chi phí} & \textbf{Xe kiểm tra/1.000}\\\midrule
+Không kiểm tra xe nào & \kq{0} & \kq{375} & \kq{187.500} & \kq{0,00}\\
+Kiểm tra tất cả & \kq{15.625} & \kq{0} & \kq{156.250} & \kq{1.000,00}\\
+Luật một cảm biến & \kq{287} & \kq{104} & \kq{54.870} & \kq{34,88}\\
+Cây, ngưỡng 0,5 & \kq{31} & \kq{203} & \kq{101.810} & \kq{12,69}\\
+Cây, ngưỡng theo chi phí & \kq{322} & \kq{51} & \kq{28.720} & \kq{40,38}\\
+Logistic, ngưỡng 0,5 & \kq{44} & \kq{207} & \kq{103.940} & \kq{13,25}\\
+Logistic, ngưỡng theo chi phí & \kq{1.114} & \kq{17} & \kq{19.640} & \kq{92,00}\\
+Số công bố của~\cite{aps33} & \kq{542} & \kq{9} & \kq{9.920} & \kq{56,75}\\
+Số công bố của~\cite{aps35} & \kq{N/A} & \kq{N/A} & \kq{3.750 $\pm$ 810 (CV)} & \kq{N/A}\\
+\bottomrule\end{tabularx}
+\end{table}
+
+Phương án tốt nhất \kq{(chọn trên tập xác thực)} là \kq{cây phân lớp (độ sâu 3) dùng ngưỡng theo chi phí} với tổng chi phí \kq{28.720}, bằng \kq{18,38}\% chi phí của cách kiểm tra tất cả \kq{(trên tập kiểm tra, hồi quy logistic kèm toàn bộ cột đánh dấu thiếu đạt 19.640, bằng 12,57\% chi phí kiểm tra tất cả, còn biến thể chỉ ghép 19 cột đánh dấu tương ứng đạt 30.810)}. Phương án này kiểm tra \kq{40,38} xe trên 1.000 và bỏ sót \kq{51} xe trong toàn tập \kq{(logistic kèm đủ cột đánh dấu kiểm tra 92,00 xe/1.000 và chỉ bỏ sót 17 xe)}. Luật một cảm biến có chi phí \kq{54.870}, cho thấy một cảm biến tốt đã giúp giảm \kq{64,88}\% so với kiểm tra tất cả.
+
+So với số công bố của Costa và Nascimento~\cite{aps33}, chi phí của mô hình đơn giản \kq{cao hơn} \kq{189,52}\%. Khoảng cách này là cái giá của việc dùng mô hình giải thích được. Tính trên một xe, mức chênh là \kq{1,175} đơn vị. \kq{(Lưu ý: Cerqueira và cộng sự~\cite{aps35} báo cáo chi phí 3.750 $\pm$ 810 theo 10-fold CV trên 6.000 mẫu/fold tập huấn luyện và không tách riêng $FP$/$FN$ trên tập kiểm tra 16.000 mẫu.)}
+
+\subsection{Kiểm chứng giả thuyết nghiên cứu}
+Bảng \ref{thieu} và Bảng \ref{cach} trả lời CH1.
+
+\begin{table}[!htbp]\centering\caption{Mười thuộc tính thiếu nhiều nhất}\label{thieu}\small
+\noindent\begin{tabularx}{\linewidth}{L{55mm}CC}\toprule
+\textbf{Thuộc tính} & \textbf{Thiếu, xe hỏng khí nén (\%)} & \textbf{Thiếu, xe khác (\%)}\\\midrule
+1. \kq{br\_000} & \kq{9,00} & \kq{83,35}\\
+2. \kq{bq\_000} & \kq{8,70} & \kq{82,43}\\
+3. \kq{bp\_000} & \kq{8,30} & \kq{80,77}\\
+4. \kq{bo\_000} & \kq{7,80} & \kq{78,40}\\
+5. \kq{ab\_000} & \kq{77,10} & \kq{77,22}\\
+6. \kq{cr\_000} & \kq{77,10} & \kq{77,22}\\
+7. \kq{bn\_000} & \kq{7,40} & \kq{74,47}\\
+8. \kq{bm\_000} & \kq{7,10} & \kq{66,91}\\
+9. \kq{bl\_000} & \kq{6,70} & \kq{46,12}\\
+10. \kq{bk\_000} & \kq{6,40} & \kq{38,93}\\
+\bottomrule\end{tabularx}
+\end{table}
+
+Trong mười thuộc tính này, \kq{0} thuộc tính có tỷ lệ thiếu ở xe hỏng khí nén cao hơn xe khác \kq{(cả 10 thuộc tính đều thiếu ít hơn ở xe hỏng khí nén; xét toàn bộ 170 thuộc tính có 86 thuộc tính mà xe hỏng cao hơn)}. Chênh lệch lớn nhất là \kq{74,35} điểm phần trăm ở thuộc tính \kq{br\_000}. Như vậy, việc thiếu \kq{có} dấu hiệu mang thông tin.
+
+\begin{table}[!htbp]\centering\caption{Tổng chi phí trên phần chọn mô hình theo cách xử lý thiếu}\label{cach}\small
+\noindent\begin{tabularx}{\linewidth}{L{55mm}CCC}\toprule
+\textbf{Cách xử lý} & \textbf{Luật một cảm biến} & \textbf{Cây phân lớp} & \textbf{Hồi quy logistic}\\\midrule
+Bỏ cột thiếu trên 50\% & \kq{28.100} & \kq{14.980 (d=3)} & \kq{19.460}\\
+Điền trung vị & \kq{28.100} & \kq{14.980 (d=3)} & \kq{19.460}\\
+Trung vị và đánh dấu thiếu & \kq{28.100} & \kq{14.980 (d=3)} & \kq{16.450}\\
+Chỉ cột thiếu dưới 5\% & \kq{28.100} & \kq{14.980 (d=3)} & \kq{18.620}\\
+\bottomrule\end{tabularx}
+\end{table}
+
+Với cây phân lớp, cách xử lý tốt nhất là \kq{cả bốn cách đồng hạng (độ sâu 3)} và kém nhất là \kq{không có chênh lệch ở độ sâu 3}, chênh nhau \kq{0,00}\% \kq{(vì cả 7 nút chia đều dùng 6 cảm biến thiếu $\le$ 1,08\%)}. Với hồi quy logistic, chênh lệch là \kq{18,30}\% \kq{(16.450 ở trung vị kèm đủ 169 cột đánh dấu thiếu so với 19.460 ở điền trung vị; nếu chỉ ghép 19 cột đánh dấu tương ứng của top-20 cảm biến thì chi phí là 19.040, giảm 2,16\%)}. Thêm cột đánh dấu thiếu làm chi phí thay đổi \kq{0,00}\% ở cây và \kq{-15,47}\% ở logistic. Chênh lệch giữa các cách xử lý thiếu \kq{lớn hơn} chênh lệch giữa hai loại mô hình \kq{(3.010 ở logistic so với 1.470 giữa cây 14.980 và logistic 16.450)}.
+
+Về CH2, so sánh các dòng cùng mô hình trong Bảng \ref{tong} cho thấy chuyển từ ngưỡng 0,5 sang ngưỡng theo chi phí làm $FN$ giảm từ \kq{207} xuống \kq{17} và $FP$ tăng từ \kq{44} lên \kq{1.114} ở hồi quy logistic. Mỗi xe tránh bỏ sót được đổi bằng \kq{5,63} lần kiểm tra thừa, so với mức hòa vốn 50 lần.
+
+\begin{table}[!htbp]\centering\caption{Kết quả kiểm chứng các giả thuyết}\label{gt}\small
+\noindent\begin{tabularx}{\linewidth}{L{16mm}YYC}\toprule
+\textbf{Giả thuyết} & \textbf{Đại lượng kiểm tra} & \textbf{Kết quả đo được} & \textbf{Kết luận}\\\midrule
+H1 & Thay đổi chi phí khi thêm cột đánh dấu & Cây: \kq{0,00}\%; logistic: \kq{-15,47}\% & \kq{ủng hộ}\\
+H2 & Thay đổi chi phí khi dùng $\tau^{*}$ thay cho 0,5 & Cây: \kq{-71,79}\%; logistic: \kq{-81,10}\% & \kq{ủng hộ}\\
+H3 & Chi phí ở mức thiếu thêm 0\%, 10\%, 20\%, 40\% & \kq{1.795,00}; \kq{2.083,12}; \kq{2.545,38}; \kq{3.800,12} & \kq{ủng hộ}\\
+\bottomrule\end{tabularx}
+\end{table}
+
+
+\subsection{Phân tích đóng góp của các thành phần}
+
+\begin{table}[!htbp]\centering\caption{Tổng chi phí trên tập kiểm tra khi bỏ hoặc thay từng thành phần}\label{bo}\small
+\noindent\begin{tabularx}{\linewidth}{L{44mm}CCCC}\toprule
+\textbf{Biến thể} & \textbf{FP} & \textbf{FN} & \textbf{Tổng chi phí} & \textbf{Thay đổi (\%)}\\\midrule
+Phương án tốt nhất & \kq{322} & \kq{51} & \kq{28.720} & \kq{0,00}\\
+Bỏ cột đánh dấu thiếu & \kq{322} & \kq{51} & \kq{28.720} & \kq{0,00}\\
+Thay ngưỡng chi phí bằng 0,5 & \kq{31} & \kq{203} & \kq{101.810} & \kq{+254,49}\\
+Thay bằng cách xử lý thiếu kém nhất & \kq{314} & \kq{55} & \kq{30.640} & \kq{+6,69}\\
+Thay bằng loại mô hình kém hơn & \kq{1.114} & \kq{17} & \kq{19.640} & \kq{-31,62}\\
+Logistic dùng 10 thuộc tính thay cho 20 & \kq{1.189} & \kq{11} & \kq{17.390} & \kq{-39,45}\\
+\bottomrule\end{tabularx}
+\end{table}
+
+Bảng \ref{bo} đặt ba quyết định thiết kế cạnh nhau: cách xử lý thiếu, ngưỡng và loại mô hình. Quyết định ảnh hưởng nhiều nhất đến chi phí là \kq{thay ngưỡng chi phí bằng 0,5} với \kq{+254,49}\%, tiếp theo là \kq{chuyển sang hồi quy logistic kèm cột đánh dấu thiếu (giảm -31,62\% với 20 thuộc tính và -39,45\% với 10 thuộc tính)}. Nếu ngưỡng đứng đầu, doanh nghiệp đang dùng ngưỡng mặc định có thể tiết kiệm nhiều mà không cần thu thập thêm dữ liệu hay đổi mô hình.
+
+\subsection{Phân tích độ nhạy tham số}
+Bảng \ref{dl} trả lời CH3.
+
+\begin{table}[!htbp]\centering\caption{Chi phí trên 1.000 xe khi thiếu thêm dữ liệu}\label{dl}\small
+\noindent\begin{tabularx}{\linewidth}{L{55mm}CCC}\toprule
+\textbf{Mức thiếu thêm} & \textbf{Chi phí} & \textbf{Tăng so với hiện tại} & \textbf{Đầu tư hòa vốn $I_0$}\\\midrule
+0\% & \kq{1.795,00} & -- & --\\
+10\% & \kq{2.083,12} & \kq{+288,12} & \kq{1.670,32}\\
+20\% & \kq{2.545,38} & \kq{+750,38} & \kq{10.431,77}\\
+40\% & \kq{3.800,12} & \kq{+2.005,12} & \kq{34.214,22}\\
+\bottomrule\end{tabularx}
+\end{table}
+
+Chi phí tăng \kq{288,12} đơn vị khi thiếu thêm 10\%, \kq{750,38} khi thiếu thêm 20\% và \kq{2.005,12} khi thiếu thêm 40\%. Mốc 200 đơn vị của Mệnh đề 2 bị vượt từ mức thiếu thêm \kq{10}\%. Mức đầu tư hòa vốn để tránh thiếu thêm 20\% là \kq{10.431,77} đơn vị, tương đương \kq{1.043,2} lần kiểm tra thừa.
+
+\begin{table}[!htbp]\centering\caption{Độ nhạy theo ngưỡng và theo chi phí bỏ sót}\label{ng}\small
+\noindent\begin{tabularx}{\linewidth}{L{44mm}CCCC}\toprule
+\textbf{Tổng chi phí khi $C_2$ bằng} & \textbf{100} & \textbf{250} & \textbf{500} & \textbf{1000}\\\midrule
+Ngưỡng 0,01 & \kq{8.320} & \kq{15.970} & \kq{28.720} & \kq{54.220}\\
+Ngưỡng 0,05 & \kq{8.320} & \kq{15.970} & \kq{28.720} & \kq{54.220}\\
+Ngưỡng 0,1 & \kq{8.320} & \kq{15.970} & \kq{28.720} & \kq{54.220}\\
+Ngưỡng 0,5 & \kq{20.610} & \kq{51.060} & \kq{101.810} & \kq{203.310}\\
+Ngưỡng theo công thức & \kq{8.320} & \kq{15.970} & \kq{28.720} & \kq{54.220}\\
+\bottomrule\end{tabularx}
+\end{table}
+
+Ngưỡng theo công thức trong Bảng \ref{ng} lần lượt là 0,091; 0,038; 0,020 và 0,010. Dòng cuối có chi phí thấp nhất ở \kq{4} trên 4 cột. Ở cột mà điều này không đúng, xác suất của mô hình lệch khỏi thực tế trong vùng nhỏ. \kq{Với cây độ sâu 3, cả 4 cột đều đạt mức thấp nhất và trùng với các ngưỡng 0,01; 0,05; 0,1 do không có lá nào có xác suất nằm trong khoảng (0,0024; 0,1061).}
+
+\subsection{Phân tích ý nghĩa thống kê}
+Bảng \ref{tke} trình bày khoảng tin cậy và kích thước hiệu ứng của các phép so sánh chính.
+
+\begin{table}[!htbp]\centering\caption{Ý nghĩa thống kê của chênh lệch chi phí trên 1.000 xe, 10 phần của tập kiểm tra}\label{tke}\small
+\noindent\begin{tabularx}{\linewidth}{L{44mm}CCCC}\toprule
+\textbf{Cặp so sánh} & \textbf{$\bar\Delta$} & \textbf{KTC 95\%} & \textbf{$d$} & \textbf{Số lần tốt hơn}\\\midrule
+Ngưỡng $\tau^{*}$ và ngưỡng 0,5 & \kq{+4.568,12} & \kq{[3.828,37; 5.307,88]} & \kq{4,42} & \kq{10/10}\\
+Có và không có cột đánh dấu & \kq{0,00} & \kq{[0,00; 0,00]} & \kq{0,00} & \kq{0/10}\\
+Cây và logistic & \kq{-567,50} & \kq{[-1.120,77; -14,23]} & \kq{-0,73} & \kq{2/10}\\
+Phương án tốt nhất và luật một cảm biến & \kq{+1.634,38} & \kq{[1.075,95; 2.192,80]} & \kq{2,09} & \kq{10/10}\\
+\bottomrule\end{tabularx}
+\end{table}
+
+Tác động của ngưỡng \kq{có} ý nghĩa thống kê, với khoảng tin cậy từ \kq{3.828,37} đến \kq{5.307,88}. Tác động của cột đánh dấu thiếu \kq{không có} ý nghĩa \kq{trên cây độ sâu 3 (tác động ủng hộ H1 thể hiện rõ ở hồi quy logistic trong Bảng~\ref{cach})}. Một xe bỏ sót làm chi phí của phần chứa xe đó tăng 500 đơn vị, nên các chênh lệch nhỏ hơn mức này khó phân biệt với ngẫu nhiên.
+
+\subsection{Phân tích hiệu quả tính toán}
+Bảng \ref{tg} trình bày thời gian và bộ nhớ.
+
+\begin{table}[!htbp]\centering\caption{Thời gian chạy và bộ nhớ của từng bước}\label{tg}\small
+\noindent\begin{tabularx}{\linewidth}{L{55mm}CC}\toprule
+\textbf{Bước xử lý} & \textbf{Thời gian (giây)} & \textbf{Bộ nhớ (MB)}\\\midrule
+Lập hồ sơ chất lượng & \kq{0,155} & \kq{86,21}\\
+Xử lý thiếu, một cách & \kq{0,543} & \kq{148,32}\\
+Huấn luyện cây phân lớp & \kq{6,934} & \kq{148,32}\\
+Huấn luyện hồi quy logistic & \kq{5,061} & \kq{339,37}\\
+Thực nghiệm xóa thêm dữ liệu, 15 lần & \kq{92,892} & \kq{273,93}\\
+\bottomrule\end{tabularx}
+\end{table}
+
+Quyết định cho 16.000 xe mất \kq{0,050} giây. Thực nghiệm xóa thêm dữ liệu chiếm \kq{87,98}\% tổng thời gian, phù hợp với phân tích độ phức tạp. Phần này chỉ cần chạy khi lập kế hoạch đầu tư, không cần khi vận hành.
+
+\subsection{Phân tích trường hợp và khả năng diễn giải}
+
+\begin{table}[!htbp]\centering\caption{Ba xe minh họa}\label{ca}\small
+\noindent\begin{tabularx}{\linewidth}{L{44mm}CCCC}\toprule
+\textbf{Trường hợp} & \textbf{Số thuộc tính thiếu} & \textbf{$\hat p$} & \textbf{Quyết định} & \textbf{Kết cục}\\\midrule
+Phát hiện đúng & \kq{28} & \kq{0,2445} & \kq{Kiểm tra} & \kq{Hỏng khí nén}\\
+Kiểm tra thừa & \kq{31} & \kq{0,2445} & \kq{Kiểm tra} & \kq{Không hỏng khí nén}\\
+Bỏ sót & \kq{20} & \kq{0,0024} & \kq{Không kiểm tra} & \kq{Hỏng khí nén}\\
+\bottomrule\end{tabularx}
+\end{table}
+
+Cây phân lớp chọn câu hỏi đầu tiên ở thuộc tính \kq{bj\_000}. Tên thuộc tính đã bị ẩn nên không thể giải thích ý nghĩa vật lý, nhưng nhà sản xuất có thể tra lại. Trong các xe bị bỏ sót, số thuộc tính thiếu trung bình là \kq{16,92}, so với \kq{32,48} ở các xe phát hiện đúng \kq{(không cao hơn, cho thấy việc bỏ sót của cây độ sâu 3 chủ yếu do giới hạn phân tách biên)}. Nếu số này cao hơn rõ, thiếu dữ liệu là một nguyên nhân của việc bỏ sót, và nên có quy tắc bổ sung: xe thiếu quá \kq{48 (phân vị 95\% tập huấn luyện)} thuộc tính phải được kiểm tra thủ công.
+
+\subsection{Thảo luận và hạn chế}
+\textbf{Ý nghĩa của kết quả.} Kết quả cho phép xếp thứ tự ba việc mà doanh nghiệp có thể làm: chỉnh ngưỡng, cải thiện cách xử lý thiếu và đầu tư cho cảm biến. Trên dữ liệu này, việc đáng làm trước là \kq{chỉnh ngưỡng quyết định theo chi phí}. Chất lượng dữ liệu có giá trị tính được bằng tiền, và giá trị đó \kq{lớn} so với chi phí vận hành giả định.
+
+\textbf{Đối chiếu với nghiên cứu trước.} Rafsunjani và cộng sự~\cite{rafsunjani} cho thấy cách điền thiếu ảnh hưởng đến dự báo; kết quả ở đây \kq{phù hợp một phần (thể hiện ở hồi quy logistic và khi dữ liệu suy giảm thêm)} khi đo bằng chi phí. Kết quả về ngưỡng \kq{phù hợp} với lập luận của Elkan~\cite{elkan} rằng có thể huấn luyện trên dữ liệu gốc rồi chọn ngưỡng. Nhận định của Power~\cite{power} rằng mô hình không bù được dữ liệu kém được định lượng ở Bảng \ref{dl}.
+
+\textbf{Hàm ý cho xưởng dịch vụ.} Xưởng nên lập hồ sơ thiếu dữ liệu hằng tháng và theo dõi cảm biến có tỷ lệ thiếu tăng. Khi đề xuất nâng cấp cảm biến, nên trình bày mức đầu tư hòa vốn thay vì nói chung về chất lượng dữ liệu.
+
+\textbf{Hạn chế.} Mọi xe trong dữ liệu đều đã có sự cố, nên kết luận chỉ áp dụng cho xe đã vào xưởng. Thuộc tính bị ẩn tên nên khó diễn giải. Việc xóa ngẫu nhiên giả định các ô bị thiếu không theo quy luật, trong khi thực tế cảm biến thường hỏng theo cụm. Số xe, chi phí vận hành và lãi suất là giả định, nên mức đầu tư hòa vốn cần tính lại cho từng doanh nghiệp.
+
+\section{Kết luận}
+Bài báo nghiên cứu ảnh hưởng của giá trị thiếu trong dữ liệu cảm biến đến chi phí của quyết định bảo trì xe tải. Giải pháp là quy trình so sánh các cách xử lý thiếu bằng tổng chi phí, ra quyết định bằng ngưỡng theo chi phí và quy đổi chất lượng dữ liệu thành mức đầu tư hòa vốn.
+
+Về lý thuyết, với các tham số của bài, đầu tư cho dữ liệu chỉ có thể có lợi khi thiệt hại do thiếu dữ liệu vượt 200 đơn vị trên 1.000 xe. Về thực nghiệm, phương án tốt nhất \kq{chọn trên tập xác thực (cây d=3)} có tổng chi phí \kq{28.720} \kq{(hồi quy logistic kèm đủ cột đánh dấu thiếu đạt 19.640 trên tập kiểm tra)}. Ngưỡng theo chi phí làm chi phí thay đổi \kq{-71,79}\% \kq{(và -81,10\% ở logistic)}, cách xử lý thiếu làm chi phí thay đổi tối đa \kq{18,30}\%. Thiếu thêm 20\% dữ liệu làm chi phí tăng \kq{750,38} đơn vị trên 1.000 xe, ứng với mức đầu tư hòa vốn \kq{10.431,77}. Các bằng chứng này \kq{ủng hộ} việc đầu tư để giữ chất lượng dữ liệu cảm biến.
+
+Hạn chế chính là dữ liệu chỉ gồm xe đã có sự cố và tham số tài chính giả định. Hướng tiếp theo là mô phỏng việc cảm biến hỏng theo cụm, dùng dữ liệu theo thời gian và áp dụng cho đội xe của một doanh nghiệp trong nước.
+
+\section*{Tuyên bố}
+\noindent\textbf{Dữ liệu và mã nguồn.} Dữ liệu lấy từ nguồn công khai đã trích dẫn. Mã nguồn và bảng tính của bài được lưu tại \kq{\url{https://github.com/tuitendu/Bao_tri_xe_tai}}.\par
+\noindent\textbf{Đóng góp của các tác giả (CRediT).} Xử lý dữ liệu: \so. Cài đặt và chạy thực nghiệm: \so. Phân tích kết quả và vẽ hình: \so. Kiểm tra kết quả: \so. Hiệu đính bản thảo: \so. Xây dựng ý tưởng và hướng dẫn: Lâm Thanh Toản.\par
+\noindent\textbf{Kinh phí.} \kq{Nghiên cứu không nhận tài trợ riêng.}\par
+\noindent\textbf{Xung đột lợi ích.} Các tác giả tuyên bố không có xung đột lợi ích.\par
+\noindent\textbf{Sử dụng AI tạo sinh.} Bản thảo được soạn với sự hỗ trợ của công cụ AI Claude (Anthropic). Các tác giả tự chạy thực nghiệm, điền số liệu, đối chiếu tài liệu tham khảo, chỉnh sửa và chịu trách nhiệm về toàn bộ nội dung.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{aps33} Camila Ferreira Costa; Mario A. Nascimento. IDA 2016 Industrial Challenge: Using Machine Learning for Predicting Failures. \textit{Lecture Notes in Computer Science}, 2016, tr. 381--386. \url{https://doi.org/10.1007/978-3-319-46349-0_33}
+\bibitem{aps35} Vítor Cerqueira; Fábio Pinto; Claudio Sá; Carlos Soares. Combining Boosted Trees with Metafeature Engineering for Predictive Maintenance. \textit{Lecture Notes in Computer Science}, 2016, tr. 393--397. \url{https://doi.org/10.1007/978-3-319-46349-0_35}
+\bibitem{beik} Beikmohammadi A., Hamian M. H., Khoeyniha N., Lindgren T., Steinert O., Magnússon S. A cost-sensitive transformer model for prognostics under highly imbalanced industrial data. arXiv:2402.08611, 2024. \url{https://arxiv.org/abs/2402.08611}
+\bibitem{rafsunjani} Rafsunjani S.; Safa R. S.; et al. An Empirical Comparison of Missing Value Imputation Techniques on APS Failure Prediction. \textit{International Journal of Information Technology and Computer Science}, 2019, 11(2): 21--29. \url{https://doi.org/10.5815/ijitcs.2019.02.03}
+\bibitem{elkan} Elkan C. The foundations of cost-sensitive learning. In: \textit{Proceedings of the 17th International Joint Conference on Artificial Intelligence (IJCAI)}, 2001, pp. 973--978.
+\bibitem{power} Power D. J. \textit{Decision Support Systems: Concepts and Resources for Managers}. Quorum Books, 2002.
+\bibitem{d11} UCI Machine Learning Repository. Bộ dữ liệu \textit{APS Failure at Scania Trucks} (ID 421), giấy phép CC BY 4.0. \url{https://doi.org/10.24432/C51S51}
+\bibitem{sklearn} Pedregosa F. et al. Scikit-learn: Machine learning in Python. \textit{Journal of Machine Learning Research}, 2011, 12: 2825--2830.
+\end{thebibliography}
+\end{document}

@@ -14,6 +14,10 @@ aps_failure_test_set.csv
 aps_failure_training_set_clean.csv
 aps_failure_test_set_clean.csv
 
-# OS / IDE files
+# OS / IDE / LaTeX build artifacts
 .DS_Store
 Thumbs.db
+papers/*.aux
+papers/*.log
+papers/*.out
+papers/*.synctex.gz

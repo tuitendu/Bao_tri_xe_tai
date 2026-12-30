@@ -1,0 +1,7 @@
+variant_key,variant_label,fp,fn,total_cost,cost_per_1000,pct_change
+best_selected,"Phương án tốt nhất (Cây d=3, Bỏ cột thiếu trên 50%, τ*)",322,51,28720.0,1795.0,0.0
+no_missing_indicator,Bỏ cột đánh dấu thiếu (Điền trung vị mọi cột),322,51,28720.0,1795.0,0.0
+threshold_05,"Thay ngưỡng chi phí bằng 0,5",31,203,101810.0,6363.125,254.491643454039
+worst_imputation,Thay bằng cách xử lý thiếu kém nhất (Chỉ cột thiếu dưới 5%),314,55,30640.0,1915.0,6.685236768802229
+weaker_model_logistic,Thay bằng loại mô hình kém hơn (Logistic 20 đặc trưng),1114,17,19640.0,1227.5,-31.615598885793872
+logistic_top10,Logistic dùng 10 thuộc tính thay cho 20,1189,11,17390.0,1086.875,-39.44986072423398

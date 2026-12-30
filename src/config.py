@@ -51,10 +51,16 @@ T_CRIT_95_DF9 = 2.262
 
 
 def _get_windows_hardware_info() -> dict[str, str | int]:
-    """Query CPU model and OS caption on Windows when available."""
+    """Query CPU model and OS caption on Windows (CIM with registry/psutil fallback)."""
     if platform.system() != "Windows":
-        return {"cpu_name": platform.processor() or "Unknown", "os_caption": platform.platform()}
+        return {
+            "cpu_name": platform.processor() or "Unknown",
+            "cores": psutil.cpu_count(logical=False),
+            "logical_processors": psutil.cpu_count(logical=True),
+            "os_caption": platform.platform(),
+        }
 
+    data: dict = {}
     ps_script = (
         "$cpu = Get-CimInstance Win32_Processor | Select-Object -First 1 Name, NumberOfCores, NumberOfLogicalProcessors;"
         "$os = Get-CimInstance Win32_OperatingSystem | Select-Object -First 1 Caption, Version, OSArchitecture;"
@@ -67,14 +73,51 @@ def _get_windows_hardware_info() -> dict[str, str | int]:
         out = subprocess.check_output(
             ["powershell", "-NoProfile", "-Command", ps_script],
             text=True,
+            stderr=subprocess.DEVNULL,
             timeout=15,
         )
-        data = json.loads(out)
-        if isinstance(data.get("cpu_name"), str):
-            data["cpu_name"] = data["cpu_name"].strip()
-        return data
+        parsed = json.loads(out)
+        if isinstance(parsed, dict):
+            data = parsed
     except Exception:
-        return {"cpu_name": platform.processor() or "Unknown", "os_caption": platform.platform()}
+        data = {}
+
+    # Fallback to Windows Registry + psutil when CIM is unavailable
+    import winreg
+
+    if not data.get("cpu_name"):
+        try:
+            with winreg.OpenKey(
+                winreg.HKEY_LOCAL_MACHINE,
+                r"HARDWARE\DESCRIPTION\System\CentralProcessor\0",
+            ) as k:
+                data["cpu_name"] = str(winreg.QueryValueEx(k, "ProcessorNameString")[0]).strip()
+        except OSError:
+            data["cpu_name"] = platform.processor() or "Unknown"
+    elif isinstance(data.get("cpu_name"), str):
+        data["cpu_name"] = data["cpu_name"].strip()
+
+    data["cores"] = data.get("cores") or psutil.cpu_count(logical=False)
+    data["logical_processors"] = data.get("logical_processors") or psutil.cpu_count(logical=True)
+
+    if not data.get("os_caption") or not data.get("os_version"):
+        try:
+            with winreg.OpenKey(
+                winreg.HKEY_LOCAL_MACHINE,
+                r"SOFTWARE\Microsoft\Windows NT\CurrentVersion",
+            ) as k:
+                prod = str(winreg.QueryValueEx(k, "ProductName")[0])
+                build = int(winreg.QueryValueEx(k, "CurrentBuildNumber")[0])
+                if build >= 22000 and prod.startswith("Windows 10"):
+                    prod = prod.replace("Windows 10", "Windows 11", 1)
+                data["os_caption"] = data.get("os_caption") or f"Microsoft {prod}"
+                data["os_version"] = data.get("os_version") or f"10.0.{build}"
+        except OSError:
+            data["os_caption"] = data.get("os_caption") or platform.platform()
+            data["os_version"] = data.get("os_version") or platform.version()
+
+    data["os_arch"] = data.get("os_arch") or ("64-bit" if platform.machine().endswith("64") else platform.machine())
+    return data
 
 
 def collect_environment_metadata() -> dict:

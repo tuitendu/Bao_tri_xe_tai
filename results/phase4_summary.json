@@ -1,0 +1,19 @@
+{
+  "formula_wins_out_of_4": 4,
+  "inference_16000_sec": 0.05020409999997355,
+  "inference_16000_peak_mb": 39.551055908203125,
+  "degradation_time_share_pct": 87.97855881193635,
+  "mean_missing_tp": 32.47839506172839,
+  "mean_missing_fn": 16.92156862745098,
+  "manual_inspection_missing_rule_p95": 48,
+  "artifacts": {
+    "table9_csv": "E:\\University\\Year 4 - 2\\HETROGIUPQUYETDINH\\Bao_tri_xe_tai\\results\\table9_degradation_npv.csv",
+    "table10_csv": "E:\\University\\Year 4 - 2\\HETROGIUPQUYETDINH\\Bao_tri_xe_tai\\results\\table10_sensitivity.csv",
+    "table11_csv": "E:\\University\\Year 4 - 2\\HETROGIUPQUYETDINH\\Bao_tri_xe_tai\\results\\table11_stats_significance.csv",
+    "table12_csv": "E:\\University\\Year 4 - 2\\HETROGIUPQUYETDINH\\Bao_tri_xe_tai\\results\\table12_compute_cost.csv",
+    "table13_csv": "E:\\University\\Year 4 - 2\\HETROGIUPQUYETDINH\\Bao_tri_xe_tai\\results\\table13_case_studies.csv",
+    "fig4_1": "E:\\University\\Year 4 - 2\\HETROGIUPQUYETDINH\\Bao_tri_xe_tai\\results\\figures\\fig4_1_degradation_npv.png",
+    "fig4_2": "E:\\University\\Year 4 - 2\\HETROGIUPQUYETDINH\\Bao_tri_xe_tai\\results\\figures\\fig4_2_sensitivity_c2_tau.png",
+    "fig4_3": "E:\\University\\Year 4 - 2\\HETROGIUPQUYETDINH\\Bao_tri_xe_tai\\results\\figures\\fig4_3_ci95_splits.png"
+  }
+}

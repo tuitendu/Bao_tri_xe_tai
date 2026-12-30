@@ -27,6 +27,13 @@
   - Cột `cd_000`: giá trị không thiếu duy nhất là `1209600.0`, nhưng tỷ lệ thiếu ở lớp `1` cao hơn rõ so với lớp `0` (Train: `43/1.000 = 4,30%` vs `633/59.000 = 1,07%`; Test: `12/375 = 3,20%` vs `173/15.625 = 1,11%`).
   - Phân bố mức thiếu trên tập huấn luyện (`phase1_data_summary.json` & `fig1_2_train_missingness_eda.png`): trong `170` cột có `128` cột thiếu `<= 5%`, `34` cột thiếu `5%–50%`, và `8` cột thiếu `> 50%`; mỗi xe thiếu từ `0` đến `168` cột (trung vị `8`, trung bình `14,17`, phân vị 95% `48`).
   - Kiểm tra rò rỉ Train–Test: `0` dòng trùng lặp nội bộ và `0` dòng trùng đặc trưng chéo giữa tập Train và tập Test.
+- Kết quả thực nghiệm Phase 2 (chỉ dùng `60.000` mẫu Train; chưa mở tập Test):
+  - **Bảng 5 (Hồ sơ chất lượng dữ liệu):** Trong top 10 cột thiếu nhiều nhất (`br_000`..`bk_000`), `0/10` cột có tỷ lệ thiếu ở xe hỏng APS cao hơn xe khác (`10/10` ngược lại, toàn tập có `86/170` cột `pos > neg`); chênh lệch cực đại là `br_000` với `-74,35` điểm phần trăm (`9,00%` ở xe hỏng vs `83,35%` ở xe khác) → bằng chứng MNAR rất mạnh.
+  - **Bảng 6 (Validation `15.000` mẫu, `250` xe hỏng, $\tau^* = 0,0196$):**
+    - Luật 1 cảm biến: `28.100` (`FP=310, FN=50`) đồng nhất cả 4 cách xử lý thiếu.
+    - Cây phân lớp: tối ưu ở `max_depth=3` với **`14.980`** (`FP=348, FN=23`) đồng nhất cả 4 cách xử lý thiếu (các nút chia top-3 đều nằm ở cảm biến thiếu `<= 5%`; độ sâu `4..8` tăng dần lên `15.370–21.940` do quá khớp xác suất lá quanh `0,0196`).
+    - Hồi quy logistic (top-20 NMD + `StandardScaler`): `18.620` (`FP=462, FN=28`) ở `Chỉ cột thiếu dưới 5%` (tốt nhất, giảm `4,32%`), và `19.460` (`FP=446, FN=30`) ở 3 cách còn lại (do top-20 NMD không chứa cột `>50%` hay indicator `*_isna`).
+    - **Chốt cấu hình tốt nhất Phase 2:** `Cây phân lớp (max_depth=3)` (`TC_val = 14.980`), chênh lệch giữa loại mô hình lớn hơn nhiều so với chênh lệch giữa 4 cách xử lý thiếu.
 - Mốc đối sánh từ `aps_failure_description.txt` & tra cứu tài liệu `[1]`, `[2]` (đã khóa ở Task 1.4 trong `src/baselines.py`):
   - Costa & Nascimento `[1]` (hạng 1 IDA 2016 trên tập test `16.000` mẫu): `Total_cost = 9.920` (`FP = 542`, `FN = 9`, `TP = 375 - 9 = 366`, tương đương `(366+542)/16 = 56,75` xe kiểm tra/1.000).
   - Các đội top 3 chính thức khác trong IDA 2016 trên tập test `16.000` mẫu (theo `aps_failure_description.txt`): Gondek và cs. (`10.900`, `FP=490, FN=12`, `53,3125` xe/1.000), Garnaik và cs. (`11.480`, `FP=398, FN=15`, `47,375` xe/1.000).

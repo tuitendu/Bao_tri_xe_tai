@@ -27,32 +27,39 @@
   - `README.md` (updated)
 
 ### Phase 2: Hồ sơ chất lượng, Xử lý thiếu & Chọn mô hình (Validation)
-- **Status:** in_progress
+- **Status:** complete
+- **Started:** 2026-12-30 12:35
+- **Completed:** 2026-12-30 12:41
 - Actions taken:
-  - Chuẩn bị thực hiện Task 2.1 (lập hồ sơ chất lượng dữ liệu - Bảng 5).
+  - Chạy lại `python clean_data.py` từ 2 file CSV gốc đã tải về (SHA-256 khớp tuyệt đối) và pass `11/11` test Phase 1.
+  - Viết `src/pipeline.py` (4 phương án xử lý thiếu zero-leakage + 3 mô hình dùng `scikit-learn` & `src/metrics.py`).
+  - Viết `src/phase2_validation.py` và chạy trên `60.000` mẫu Train (chưa chạm tập Test): xuất `table5_missing_profile.csv`, `table6_validation_costs.csv`, `phase2_tree_depth_sweep.csv`, `phase2_best_config.json`, `fig2_1_missing_profile_top10.png`, `fig2_2_validation_cost_heatmap.png`.
+  - Viết `tests/test_pipeline.py` kiểm thử zero-leakage, cột toàn NaN, `cd_000`, xác suất hợp lệ; chạy toàn bộ `python -m pytest -v` đạt `18 passed`.
 - Files created/modified:
-  - -
+  - `src/pipeline.py`, `src/phase2_validation.py`, `tests/test_pipeline.py`
+  - `results/table5_missing_profile.csv`, `results/table6_validation_costs.csv`, `results/phase2_tree_depth_sweep.csv`, `results/phase2_best_config.json`
+  - `results/figures/fig2_1_missing_profile_top10.png`, `results/figures/fig2_2_validation_cost_heatmap.png`
 
 ### Phase 3: Đánh giá tập kiểm tra & Phân tích thành phần (Ablation)
-- **Status:** pending
+- **Status:** complete
 - Actions taken:
-  - Chưa bắt đầu.
+  - Viết và chạy `src/phase3_test_ablation.py` (huấn luyện lại trên 100% train `60.000` mẫu, chấm 1 lần trên `16.000` mẫu test): xuất `table4_test_results.csv`, `table8_ablation.csv`, `test_predictions.npz`, `phase3_summary.json`, `fig3_1_test_cost_comparison.png`, `fig3_2_ablation_impact.png`.
 - Files created/modified:
-  - -
+  - `src/phase3_test_ablation.py`, `results/table4_test_results.csv`, `results/table8_ablation.csv`, `results/test_predictions.npz`, `results/phase3_summary.json`, `results/figures/fig3_*.png`
 
 ### Phase 4: Độ nhạy tham số, Định giá NPV, Thống kê & Hiệu năng
-- **Status:** pending
+- **Status:** complete
 - Actions taken:
-  - Chưa bắt đầu.
+  - Viết và chạy `src/phase4_extended.py`: xuất `table9_degradation_npv.csv`, `table10_sensitivity.csv`, `table11_stats_significance.csv`, `table12_compute_cost.csv`, `table13_case_studies.csv`, `phase4_summary.json`, `fig4_1..4_3`.
 - Files created/modified:
-  - -
+  - `src/phase4_extended.py`, `results/table9..13*.csv`, `results/phase4_summary.json`, `results/figures/fig4_*.png`
 
 ### Phase 5: Kiểm chứng giả thuyết, Hoàn thiện bản thảo & Bàn giao
-- **Status:** pending
+- **Status:** complete
 - Actions taken:
-  - Chưa bắt đầu.
+  - Viết và chạy `src/phase5_report.py`, `run_all.py`, `tests/test_results_consistency.py`: xuất `table7_hypotheses.csv`, `results/paper_filled_draft.md` (0 placeholder `....` còn sót), pass toàn bộ `19/19` test `pytest` (Phase 3–5 chạy hết `1 phút 34 giây`).
 - Files created/modified:
-  - -
+  - `src/phase5_report.py`, `run_all.py`, `tests/test_results_consistency.py`, `results/table7_hypotheses.csv`, `results/paper_filled_draft.md`
 
 ## Test Results
 | Test | Input | Expected | Actual | Status |
@@ -61,6 +68,7 @@
 | Environment setup & hardware export (`python -m src.config`) | Installed Python packages + Windows CIM | Import `numpy`, `pandas`, `sklearn`, `openpyxl`, `psutil`, `pytest` & export `results/environment_metadata.json` | Đủ gói và xuất JSON thông số CPU/RAM/OS/Python khớp | ✓ |
 | Full pytest verification (`python -m pytest -v`) | `tests/test_formulas_excel.py` + `tests/test_baselines.py` + `tests/test_visualize_data.py` | Toàn bộ test công thức Excel, baselines `[1]`/`[2]`, và biểu đồ/dữ liệu Phase 1 pass không warning | `11 passed in 6.90s`, 0 warning | ✓ |
 | Deep cell-by-cell & overlap audit | `*_raw.csv` vs `*_clean.csv` | Khớp từng ô `100%`, không Inf/âm/trùng lặp nội bộ hay chéo Train-Test | `label_err=0, na_err=0, val_err=0`, `0` overlap | ✓ |
+| Phase 2 validation & full pytest (`python -m src.phase2_validation && python -m pytest -v`) | `aps_failure_training_set_clean.csv` + `tests/` | Xuất Bảng 5–6, `fig2_1..2_2`, `phase2_best_config.json`, pass toàn bộ test zero-leakage | `18 passed`, `850.015` ô thiếu khớp, best `tree d=3` (`14.980`) | ✓ |
 
 ## Error Log
 | Timestamp | Error | Attempt | Resolution |

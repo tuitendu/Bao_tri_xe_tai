@@ -1,0 +1,90 @@
+{
+  "selected_best_from_phase2": {
+    "imputation": "drop_gt50_median",
+    "imputation_label": "Bỏ cột thiếu trên 50%",
+    "model_type": "tree",
+    "max_depth": 3,
+    "test_total_cost": 28720.0,
+    "test_fp": 322,
+    "test_fn": 51,
+    "test_cost_per_1000": 1795.0,
+    "test_inspections_per_1000": 40.375
+  },
+  "tree_root_split": {
+    "feature": "bj_000",
+    "threshold": 3271973.0
+  },
+  "one_sensor_split": {
+    "feature": "bj_000",
+    "threshold": 3271973.0
+  },
+  "logistic_best_imputation": "median_indicator",
+  "logistic_option_a_test_tau_star": {
+    "n_samples": 16000,
+    "tp": 324,
+    "fp": 531,
+    "tn": 15094,
+    "fn": 51,
+    "total_cost": 30810.0,
+    "cost_per_1000": 1925.625,
+    "inspections_per_1000": 53.4375,
+    "accuracy": 0.963625,
+    "precision": 0.37894736842105264,
+    "recall": 0.864
+  },
+  "logistic_option_b_test_tau_star": {
+    "n_samples": 16000,
+    "tp": 358,
+    "fp": 1114,
+    "tn": 14511,
+    "fn": 17,
+    "total_cost": 19640.0,
+    "cost_per_1000": 1227.5,
+    "inspections_per_1000": 92.0,
+    "accuracy": 0.9293125,
+    "precision": 0.24320652173913043,
+    "recall": 0.9546666666666667
+  },
+  "logistic_top20_features": [
+    "ci_000",
+    "aa_000",
+    "bt_000",
+    "bb_000",
+    "bv_000",
+    "bu_000",
+    "cq_000",
+    "aq_000",
+    "bj_000",
+    "ah_000",
+    "cc_000",
+    "an_000",
+    "bg_000",
+    "ao_000",
+    "bx_000",
+    "ap_000",
+    "by_000",
+    "ee_005",
+    "bh_000",
+    "dn_000"
+  ],
+  "logistic_top10_features": [
+    "ci_000",
+    "aa_000",
+    "bt_000",
+    "bb_000",
+    "bv_000",
+    "bu_000",
+    "cq_000",
+    "aq_000",
+    "bj_000",
+    "ah_000"
+  ],
+  "artifacts": {
+    "table4_csv": "E:\\University\\Year 4 - 2\\HETROGIUPQUYETDINH\\Bao_tri_xe_tai\\results\\table4_test_results.csv",
+    "table8_csv": "E:\\University\\Year 4 - 2\\HETROGIUPQUYETDINH\\Bao_tri_xe_tai\\results\\table8_ablation.csv",
+    "ab_test_csv": "E:\\University\\Year 4 - 2\\HETROGIUPQUYETDINH\\Bao_tri_xe_tai\\results\\phase3_logistic_indicator_ab.csv",
+    "predictions_npz": "E:\\University\\Year 4 - 2\\HETROGIUPQUYETDINH\\Bao_tri_xe_tai\\results\\test_predictions.npz",
+    "fig3_1": "E:\\University\\Year 4 - 2\\HETROGIUPQUYETDINH\\Bao_tri_xe_tai\\results\\figures\\fig3_1_test_cost_comparison.png",
+    "fig3_2": "E:\\University\\Year 4 - 2\\HETROGIUPQUYETDINH\\Bao_tri_xe_tai\\results\\figures\\fig3_2_ablation_impact.png"
+  }
+}

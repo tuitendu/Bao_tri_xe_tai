@@ -1,0 +1,113 @@
+{
+  "profile_summary": {
+    "total_missing_cells": 850015,
+    "n_features": 170,
+    "top10_n_pos_higher": 0,
+    "top10_n_neg_higher": 10,
+    "all_n_pos_higher": 86,
+    "top10_max_abs_diff_feature": "br_000",
+    "top10_max_abs_diff_pp": 74.3457627118644,
+    "top10_max_signed_diff_pp": -74.3457627118644
+  },
+  "best_config": {
+    "train_split_size": 45000,
+    "val_split_size": 15000,
+    "val_positives": 250,
+    "threshold": 0.0196078431372549,
+    "best_overall": {
+      "imputation": "drop_gt50_median",
+      "imputation_label": "Bỏ cột thiếu trên 50%",
+      "model_type": "tree",
+      "model_label": "Cây phân lớp",
+      "max_depth": 3,
+      "val_total_cost": 14980.0,
+      "val_fp": 348,
+      "val_fn": 23
+    },
+    "best_by_model": {
+      "one_sensor": {
+        "imputation": "drop_gt50_median",
+        "imputation_label": "Bỏ cột thiếu trên 50%",
+        "max_depth": 1,
+        "val_total_cost": 28100.0,
+        "val_fp": 310,
+        "val_fn": 50
+      },
+      "tree": {
+        "imputation": "drop_gt50_median",
+        "imputation_label": "Bỏ cột thiếu trên 50%",
+        "max_depth": 3,
+        "val_total_cost": 14980.0,
+        "val_fp": 348,
+        "val_fn": 23
+      },
+      "logistic": {
+        "imputation": "median_indicator",
+        "imputation_label": "Trung vị và đánh dấu thiếu",
+        "max_depth": null,
+        "val_total_cost": 16450.0,
+        "val_fp": 1145,
+        "val_fn": 10
+      }
+    },
+    "worst_by_model": {
+      "one_sensor": {
+        "imputation": "drop_gt50_median",
+        "imputation_label": "Bỏ cột thiếu trên 50%",
+        "max_depth": 1,
+        "val_total_cost": 28100.0
+      },
+      "tree": {
+        "imputation": "drop_gt50_median",
+        "imputation_label": "Bỏ cột thiếu trên 50%",
+        "max_depth": 3,
+        "val_total_cost": 14980.0
+      },
+      "logistic": {
+        "imputation": "drop_gt50_median",
+        "imputation_label": "Bỏ cột thiếu trên 50%",
+        "max_depth": null,
+        "val_total_cost": 19460.0
+      }
+    },
+    "logistic_indicator_ab_val": [
+      {
+        "variant": "Option A (Top-20 + matched indicators)",
+        "n_model_inputs": 39,
+        "n_samples": 15000,
+        "tp": 222,
+        "fp": 504,
+        "tn": 14246,
+        "fn": 28,
+        "total_cost": 19040.0,
+        "cost_per_1000": 1269.3333333333335,
+        "inspections_per_1000": 48.4,
+        "accuracy": 0.9645333333333334,
+        "precision": 0.30578512396694213,
+        "recall": 0.888
+      },
+      {
+        "variant": "Option B (Top-20 + all indicators)",
+        "n_model_inputs": 189,
+        "n_samples": 15000,
+        "tp": 240,
+        "fp": 1145,
+        "tn": 13605,
+        "fn": 10,
+        "total_cost": 16450.0,
+        "cost_per_1000": 1096.6666666666667,
+        "inspections_per_1000": 92.33333333333334,
+        "accuracy": 0.923,
+        "precision": 0.17328519855595667,
+        "recall": 0.96
+      }
+    ]
+  },
+  "artifacts": {
+    "table5_csv": "E:\\University\\Year 4 - 2\\HETROGIUPQUYETDINH\\Bao_tri_xe_tai\\results\\table5_missing_profile.csv",
+    "table6_csv": "E:\\University\\Year 4 - 2\\HETROGIUPQUYETDINH\\Bao_tri_xe_tai\\results\\table6_validation_costs.csv",
+    "tree_sweep_csv": "E:\\University\\Year 4 - 2\\HETROGIUPQUYETDINH\\Bao_tri_xe_tai\\results\\phase2_tree_depth_sweep.csv",
+    "fig2_1": "E:\\University\\Year 4 - 2\\HETROGIUPQUYETDINH\\Bao_tri_xe_tai\\results\\figures\\fig2_1_missing_profile_top10.png",
+    "fig2_2": "E:\\University\\Year 4 - 2\\HETROGIUPQUYETDINH\\Bao_tri_xe_tai\\results\\figures\\fig2_2_validation_cost_heatmap.png"
+  }
+}

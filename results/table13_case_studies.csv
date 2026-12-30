@@ -1,0 +1,4 @@
+case_type,case_label,test_row_index,missing_features,p_hat,decision,actual_outcome
+TP,Phát hiện đúng,426,28,0.24453125,Kiểm tra,Hỏng khí nén
+FP,Kiểm tra thừa,2260,31,0.24453125,Kiểm tra,Không hỏng khí nén
+FN,Bỏ sót,8085,20,0.0024358221331582768,Không kiểm tra,Hỏng khí nén

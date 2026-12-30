@@ -1,0 +1,5 @@
+pair_key,pair_label,mean_delta,std_delta,ci_low,ci_high,effect_size_d,n_better,significant
+threshold_star_vs_05,"Ngưỡng τ* và ngưỡng 0,5",4568.125,1034.1749344955567,3828.3722163357124,5307.877783664288,4.417168554010846,10,True
+indicator_vs_median,Có và không có cột đánh dấu,0.0,0.0,0.0,0.0,0.0,0,False
+tree_vs_logistic,Cây và logistic,-567.5,773.4684687963836,-1120.767569908539,-14.232430091461083,-0.7337079957287761,2,True
+best_vs_one_sensor,Phương án tốt nhất và luật một cảm biến,1634.375,780.6761781551227,1075.9517036431391,2192.798296356861,2.093537686601787,10,True
