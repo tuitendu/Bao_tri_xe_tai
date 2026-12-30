@@ -38,11 +38,7 @@ Dự án triển khai toàn bộ pipeline thực nghiệm Python (`scikit-learn`
 
 ## 2. Biểu đồ kết quả thực nghiệm
 
-### Dữ liệu & Khám phá thiếu dữ liệu (Phase 1–2)
-| Kiểm chứng làm sạch dữ liệu | Phân bố thiếu dữ liệu tập Train |
-| :---: | :---: |
-| ![Kiểm chứng Raw vs Clean](results/figures/fig1_1_data_cleaning_verification.png) | ![EDA dữ liệu thiếu Train](results/figures/fig1_2_train_missingness_eda.png) |
-
+### Hồ sơ thiếu dữ liệu & Chọn mô hình (Phase 2)
 | Top 10 thuộc tính thiếu nhiều nhất (Bảng 5) | Ma trận chi phí Validation 4×3 (Bảng 6) |
 | :---: | :---: |
 | ![Top 10 thuộc tính thiếu](results/figures/fig2_1_missing_profile_top10.png) | ![Heatmap chi phí Validation](results/figures/fig2_2_validation_cost_heatmap.png) |
